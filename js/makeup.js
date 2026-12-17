@@ -40,7 +40,7 @@
   function tegn(t, lille = false) {
     const id = 'm' + (idNr++);
     const regnbue = t.haarFarve === 'regnbue';
-    const hf = regnbue ? `url(#${id}rb)` : `url(#${id}h)`;
+    const hf = lille ? (regnbue ? '#ff8cc6' : t.haarFarve) : regnbue ? `url(#${id}rb)` : `url(#${id}h)`;
     const hfBase = regnbue ? '#ff8cc6' : t.haarFarve;
     const p = pynt[t.pynt] || pynt[0];
 
@@ -64,35 +64,37 @@
 
     const oeje = cx => `
       <ellipse cx="${cx}" cy="214" rx="24" ry="19" fill="#fff"/>
-      <circle cx="${cx}" cy="216" r="14" fill="url(#${id}o)"/><circle cx="${cx}" cy="216" r="6.5" fill="#1d1418"/>
+      <circle cx="${cx}" cy="216" r="14" fill="${iris}"/><circle cx="${cx}" cy="216" r="6.5" fill="#1d1418"/>
       <circle cx="${cx + 5}" cy="210" r="4.5" fill="#fff"/><circle cx="${cx - 5}" cy="222" r="2" fill="#fff" opacity=".8"/>
       <path d="M${cx - 25} 210 Q${cx} 188 ${cx + 25} 210" stroke="#2a1d1a" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M${cx + (cx < 200 ? -20 : 20)} 202 l${cx < 200 ? -8 : 8} -7 M${cx + (cx < 200 ? -24 : 24)} 208 l${cx < 200 ? -9 : 9} -4 M${cx + (cx < 200 ? -14 : 14)} 198 l${cx < 200 ? -5 : 5} -8" stroke="#2a1d1a" stroke-width="3" stroke-linecap="round"/>`;
 
     const skygge = t.skygge ? [158, 242].map(x => `<ellipse cx="${x}" cy="203" rx="33" ry="17" fill="${t.skygge}" opacity=".65"/>`).join('') +
       (t.skygge === '#e8b84a' ? [150, 166, 234, 250].map((x, i) => `<circle cx="${x}" cy="${197 + (i % 2) * 4}" r="2" fill="#fff"/>`).join('') : '') : '';
-    const kinder = t.kinder ? [134, 266].map(x => `<ellipse cx="${x}" cy="262" rx="24" ry="17" fill="url(#${id}k)"/>`).join('') : '';
+    const kinder = t.kinder ? [134, 266].map(x => lille ? `<ellipse cx="${x}" cy="262" rx="20" ry="14" fill="${t.kinder}" opacity=".4"/>` : `<ellipse cx="${x}" cy="262" rx="24" ry="17" fill="url(#${id}k)"/>`).join('') : '';
     const laebeGlimmer = t.laeber === '#ffb3d9' ? [182, 196, 210, 222].map((x, i) => `<circle cx="${x}" cy="${288 + (i % 2) * 6}" r="1.8" fill="#fff"/>`).join('') : '';
     const oere = t.oere ? [100, 300].map(x => `<circle cx="${x}" cy="252" r="9" fill="${t.oere}" stroke="${nuance(t.oere, -0.25)}" stroke-width="2"/><circle cx="${x - 3}" cy="249" r="2.5" fill="#fff" opacity=".9"/>`).join('') : '';
     const krans = p.krans ? [[112, 150], [130, 118], [158, 96], [200, 88], [242, 96], [270, 118], [288, 150]].map(([x, y], i) => `<text x="${x}" y="${y}" font-size="38" text-anchor="middle" dominant-baseline="middle">${['🌼', '🌸', '🌷'][i % 3]}</text>`).join('') : '';
     const pyntTegn = p.e && !p.krans ? `<text x="${p.x}" y="${p.y}" font-size="${p.s}" text-anchor="middle" dominant-baseline="middle">${p.e}</text>` : '';
-    const glimmer = t.glimmer ? glimmerPladser.map(([x, y], i) => `<text x="${x}" y="${y}" font-size="${20 + (i % 3) * 9}" text-anchor="middle">✨${lille ? '' : `<animate attributeName="opacity" values="1;.2;1" dur="${1.2 + (i % 4) * .35}s" repeatCount="indefinite"/>`}</text>`).join('') : '';
+    const glimmer = t.glimmer ? glimmerPladser.map(([x, y], i) => `<text x="${x}" y="${y}" font-size="${20 + (i % 3) * 9}" text-anchor="middle">✨</text>`).join('') : '';
 
-    return `<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
-      <defs>
+    const ansigt = lille ? t.hud : `url(#${id}f)`, iris = lille ? t.oejne : `url(#${id}o)`, kjole = lille ? t.kjole : `url(#${id}d)`;
+    const defs = lille ? '' : `<defs>
         <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nuance(hfBase, 0.18)}"/><stop offset="1" stop-color="${nuance(hfBase, -0.22)}"/></linearGradient>
         <linearGradient id="${id}rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8b"/><stop offset=".25" stop-color="#ffb84d"/><stop offset=".45" stop-color="#ffe066"/><stop offset=".65" stop-color="#6fdc8c"/><stop offset=".82" stop-color="#5cb8ff"/><stop offset="1" stop-color="#a173e0"/></linearGradient>
         <radialGradient id="${id}f" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${nuance(t.hud, 0.12)}"/><stop offset="1" stop-color="${nuance(t.hud, -0.06)}"/></radialGradient>
         <radialGradient id="${id}o" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="${nuance(t.oejne, 0.35)}"/><stop offset="1" stop-color="${t.oejne}"/></radialGradient>
         <radialGradient id="${id}k"><stop offset="0" stop-color="${t.kinder || '#fff'}" stop-opacity=".7"/><stop offset="1" stop-color="${t.kinder || '#fff'}" stop-opacity="0"/></radialGradient>
         <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nuance(t.kjole, 0.15)}"/><stop offset="1" stop-color="${nuance(t.kjole, -0.12)}"/></linearGradient>
-      </defs>
+      </defs>`;
+    return `<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
       ${haarBag}
-      <path d="M50 460 Q60 380 200 372 Q340 380 350 460Z" fill="url(#${id}d)"/>
+      <path d="M50 460 Q60 380 200 372 Q340 380 350 460Z" fill="${kjole}"/>
       <path d="M150 380 Q200 420 250 380" stroke="${nuance(t.kjole, -0.2)}" stroke-width="5" fill="none" stroke-linecap="round"/>
       <rect x="170" y="300" width="60" height="86" rx="24" fill="${nuance(t.hud, -0.08)}"/>
       <circle cx="101" cy="226" r="20" fill="${t.hud}"/><circle cx="299" cy="226" r="20" fill="${t.hud}"/>
-      <ellipse cx="200" cy="218" rx="101" ry="112" fill="url(#${id}f)"/>
+      <ellipse cx="200" cy="218" rx="101" ry="112" fill="${ansigt}"/>
       ${skygge}${oeje(158)}${oeje(242)}
       <path d="M132 176 Q156 164 180 173 M220 173 Q244 164 268 176" stroke="${nuance(t.haarFarve === 'regnbue' ? '#7a4a2a' : t.haarFarve, -0.2)}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
       <path d="M194 246 Q200 252 206 246" stroke="${nuance(t.hud, -0.25)}" stroke-width="4" fill="none" stroke-linecap="round"/>

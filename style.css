@@ -83,11 +83,11 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .spejl {
   position: relative; padding: 26px; border-radius: 200px 200px 36px 36px;
   background: radial-gradient(circle, #fffbe0 0 6px, #ffd86b 7px 9px, transparent 12px) 0 0 / 44px 44px, linear-gradient(#ffd0e6, #f6b3d6);
-  box-shadow: 0 10px 0 #d98bb6, 0 0 40px rgba(255, 216, 107, .55);
+  box-shadow: 0 10px 0 #d98bb6;
 }
 .portraet svg { display: block; width: min(380px, 80vw, 52vh); height: auto; border-radius: 180px 180px 20px 20px; background: radial-gradient(circle at 30% 20%, #ffffff, #e7f4ff 60%, #d5e6ff); }
 .portraet.glimt svg { animation: glimt .45s; }
-@keyframes glimt { 50% { filter: brightness(1.15) saturate(1.15); transform: scale(1.015); } }
+@keyframes glimt { 50% { transform: scale(1.02); } }
 .spejl .blink { position: absolute; inset: 26px; border-radius: 180px 180px 20px 20px; background: #fff; opacity: 0; pointer-events: none; }
 .spejl.flash .blink { animation: flash .6s; }
 @keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
@@ -202,13 +202,13 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 
 /* Svævende pynt i baggrunden */
 #bobler { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-#bobler span { position: absolute; font-size: 90px; opacity: .45; animation: drive 26s linear infinite; }
+#bobler span { position: absolute; left: 0; will-change: transform; font-size: 90px; opacity: .45; animation: drive 26s linear infinite; }
 #bobler span:nth-child(1) { top: 12%; animation-duration: 40s; }
 #bobler span:nth-child(2) { top: 70%; font-size: 120px; animation-duration: 55s; animation-delay: -20s; }
 #bobler span:nth-child(3) { top: 40%; font-size: 50px; animation-delay: -8s; }
 #bobler span:nth-child(4) { top: 85%; font-size: 40px; animation-delay: -16s; }
 #bobler span:nth-child(5) { top: 25%; font-size: 40px; animation-delay: -3s; }
-@keyframes drive { from { left: -150px; } to { left: 110vw; } }
+@keyframes drive { from { transform: translateX(-150px); } to { transform: translateX(110vw); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -226,3 +226,8 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
   .gitter { max-width: min(760px, calc(100vh - 170px)); }
   .flise { font-size: clamp(40px, 10vw, 88px); }
 }
+
+/* Fejlbesked, hvis noget går galt */
+#fejl { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: 16px; display: none; }
+#fejl.vis { display: block; }
+#fejl small { display: block; color: #8a7a99; margin-top: 6px; font-weight: 500; word-break: break-word; }

@@ -25,7 +25,8 @@ const Spil = {
     const igang = s.speaking || s.pending;
     if (this.rosIgang && igang && !ros) { s.speak(u); this.rosIgang = false; return; }
     this.rosIgang = ros;
-    if (igang) { s.cancel(); setTimeout(() => s.speak(u), 80); }
+    clearTimeout(this._taleTimer);
+    if (igang) { s.cancel(); this._taleTimer = setTimeout(() => s.speak(u), 80); }
     else s.speak(u);
   },
   gentag() { if (this.sidsteTale) this.sig(this.sidsteTale); },

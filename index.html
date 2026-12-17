@@ -32,6 +32,12 @@
 </div>
 <div id="bobler" aria-hidden="true"><span>☁️</span><span>☁️</span><span>🫧</span><span>🫧</span><span>✨</span></div>
 <div id="konfetti"></div>
+<div id="fejl" role="alert">😕 Ups, noget gik galt. Tryk på 🏠 for at starte igen.<small></small></div>
+<script>
+  // Vis fejl på skærmen, så de kan rapporteres.
+  window.addEventListener('error', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = (e.message || 'ukendt fejl') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''); f.classList.add('vis'); });
+  window.addEventListener('unhandledrejection', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = String(e.reason); f.classList.add('vis'); });
+</script>
 <script src="js/faelles.js"></script>
 <script src="js/makeup.js"></script>
 <script src="js/matematik.js"></script>

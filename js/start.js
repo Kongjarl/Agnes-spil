@@ -34,10 +34,11 @@ function aabnSpil(a) {
   document.body.classList.remove('paa-start');
   document.getElementById('titel').textContent = a.ikon + ' ' + a.navn;
   Spil.ryd();
-  Spil.spil[a.id].start();
+  try { Spil.spil[a.id].start(); } catch (e) { setTimeout(() => { throw e; }); }
 }
 
-document.getElementById('hjem').addEventListener('click', () => { Spil.sig('Hjem', { gem: false }); visStart(); });
+document.getElementById('hjem').addEventListener('click', () => {
+  document.getElementById('fejl').classList.remove('vis'); Spil.sig('Hjem', { gem: false }); visStart(); });
 document.getElementById('gentag').addEventListener('click', () => Spil.gentag());
 Spil.visStjerner();
 visStart();
