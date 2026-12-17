@@ -23,6 +23,35 @@ const Spil = {
   },
   gentag() { if (this.sidsteTale) this.sig(this.sidsteTale); },
 
+  // ---------- Lydeffekter (laves i browseren, ingen lydfiler) ----------
+  lyd(type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ac = this.ac || new AC();
+      const ac = this.ac;
+      if (ac.state === 'suspended') ac.resume();
+      const toner = {
+        pop: [[660, 0, .08]],
+        rigtig: [[523, 0, .12], [659, .1, .12], [784, .2, .25]],
+        forkert: [[300, 0, .14], [240, .12, .2]],
+        start: [[523, 0, .1], [659, .08, .1], [784, .16, .1], [1047, .24, .3]],
+        magi: [[880, 0, .08], [1175, .07, .08], [1397, .14, .08], [1760, .21, .25]],
+      }[type] || [];
+      for (const [frek, start, laengde] of toner) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type === 'forkert' ? 'triangle' : 'sine';
+        o.frequency.value = frek;
+        const t = ac.currentTime + start;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + laengde);
+        o.connect(g).connect(ac.destination);
+        o.start(t); o.stop(t + laengde + 0.05);
+      }
+    } catch (e) {}
+  },
+
   // ---------- Stjerner ----------
   hentStjerner() { try { return parseInt(localStorage.getItem('agnes-stjerner') || '0', 10); } catch (e) { return this._stjerner || 0; } },
   visStjerner() { document.getElementById('antal').textContent = this.hentStjerner(); },
@@ -44,11 +73,14 @@ const Spil = {
     return a;
   },
   rigtigt(tekst) {
+    this.lyd('rigtig');
     this.sig(tekst || this.tilfaeldig(this.ros), { gem: false });
     this.giveStjerne();
     this.konfetti();
   },
+  ryst(el) { this.lyd('forkert'); el.classList.remove('ryst'); void el.offsetWidth; el.classList.add('ryst'); },
   forkert(el) {
+    this.lyd('forkert');
     this.sig(this.tilfaeldig(this.proevIgen), { gem: false });
     if (el) { el.classList.remove('ryst'); void el.offsetWidth; el.classList.add('ryst'); }
   },
@@ -96,7 +128,7 @@ const Spil = {
       k.addEventListener('click', () => {
         if (faerdig) return;
         if (m.id === rigtigId) { faerdig = true; k.classList.add('rigtig'); vedRigtig(k); }
-        else if (vedForkert) { vedForkert(m, k); k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst'); }
+        else if (vedForkert) { vedForkert(m, k); this.ryst(k); }
         else this.forkert(k);
       });
       boks.append(k);

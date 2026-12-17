@@ -42,7 +42,7 @@
           Spil.senere(foersteBogstav, 2600);
         } else {
           Spil.sig(`Det er ${b}. ${Spil.tilfaeldig(Spil.proevIgen)}`, { gem: false });
-          k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst');
+          Spil.ryst(k);
         }
       }));
     }
@@ -76,6 +76,7 @@
         if (b === bogst[pos]) {
           pladser[pos].classList.remove('naeste');
           pladser[pos].classList.add('sat');
+          Spil.lyd('pop');
           pos++;
           if (pos < bogst.length) {
             pladser[pos].classList.add('naeste');
@@ -87,7 +88,7 @@
           }
         } else {
           Spil.sig(`Det er ${b}. Vi leder efter ${bogst[pos]}`, { gem: false });
-          k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst');
+          Spil.ryst(k);
         }
       }));
     }

@@ -1,14 +1,14 @@
 // Startskærmen med alle aktiviteter.
 const aktiviteter = [
-  { id: 'makeup', ikon: '💄', navn: 'Make-up og hår' },
-  { id: 'gemmeleg', ikon: '🙈', navn: 'Gemmeleg' },
-  { id: 'bage', ikon: '🧁', navn: 'Bage' },
-  { id: 'matematik', ikon: '🔢', navn: 'Matematik' },
-  { id: 'dansk', ikon: '🔤', navn: 'Dansk' },
-  { id: 'gaetteri', ikon: '❓', navn: 'Gætteri' },
-  { id: 'magi', ikon: '🪄', navn: 'Magi' },
-  { id: 'dyr', ikon: '🐶', navn: 'Dyr' },
-  { id: 'tegne', ikon: '🎨', navn: 'Tegne' },
+  { id: 'makeup', ikon: '💄', navn: 'Make-up og hår', f: '#ffd1e8' },
+  { id: 'gemmeleg', ikon: '🙈', navn: 'Gemmeleg', f: '#d4f5c9' },
+  { id: 'bage', ikon: '🧁', navn: 'Bage', f: '#ffe5c4' },
+  { id: 'matematik', ikon: '🔢', navn: 'Matematik', f: '#cfe9ff' },
+  { id: 'dansk', ikon: '🔤', navn: 'Dansk', f: '#fff3b8' },
+  { id: 'gaetteri', ikon: '❓', navn: 'Gætteri', f: '#e3d6ff' },
+  { id: 'magi', ikon: '🪄', navn: 'Magi', f: '#f3d1ff' },
+  { id: 'dyr', ikon: '🐶', navn: 'Dyr', f: '#d6f3ee' },
+  { id: 'tegne', ikon: '🎨', navn: 'Tegne', f: '#ffd9d1' },
 ];
 
 function visStart() {
@@ -19,14 +19,15 @@ function visStart() {
   for (const a of aktiviteter) {
     const klar = !!Spil.spil[a.id];
     gitter.append(Spil.el('button', {
-      class: 'flise' + (klar ? '' : ' snart'),
+      class: 'flise' + (klar ? '' : ' snart'), style: `--f:${a.f}`,
       onclick: () => {
         if (!klar) { Spil.sig(a.navn + '. Det kommer snart!', { gem: false }); return; }
+        Spil.lyd('pop');
         aabnSpil(a);
       },
     }, a.ikon, Spil.el('small', {}, a.navn)));
   }
-  Spil.scene.append(gitter);
+  Spil.scene.append(Spil.el('div', { class: 'hilsen' }, 'Hvad vil du lege? 🌈'), gitter);
 }
 
 function aabnSpil(a) {
@@ -40,3 +41,10 @@ document.getElementById('hjem').addEventListener('click', () => { Spil.sig('Hjem
 document.getElementById('gentag').addEventListener('click', () => Spil.gentag());
 Spil.visStjerner();
 visStart();
+
+// Velkomstskærm: det første tryk låser også lyden op på iPad.
+document.getElementById('startknap').addEventListener('click', () => {
+  Spil.lyd('start');
+  Spil.sig('Hej Agnes! Hvad vil du lege i dag?');
+  document.getElementById('velkomst').classList.add('vaek');
+});

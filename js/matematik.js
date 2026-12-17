@@ -47,6 +47,7 @@
         if (t.classList.contains('talt')) return;
         t.classList.add('talt');
         taeller.n++;
+        Spil.lyd('pop');
         Spil.sig(talOrd[taeller.n] || String(taeller.n), { gem: false });
       });
       g.append(t);

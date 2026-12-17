@@ -40,8 +40,10 @@
       sted.addEventListener('click', () => {
         if (sted.classList.contains('aaben')) return;
         sted.classList.add('aaben');
+        Spil.lyd('pop');
         if (dyrNr < 0) { Spil.sig(Spil.tilfaeldig(['Ikke her!', 'Her er ingen', 'Tomt!']), { gem: false }); setTimeout(() => sted.classList.remove('aaben'), 900); return; }
         fundet++;
+        Spil.lyd('magi');
         ikoner[dyrNr].classList.add('fundet');
         if (fundet < antalDyr) {
           Spil.sig(`Du fandt ${valgteDyr[dyrNr].navn}! Du har fundet ${talOrd[fundet]}. Der mangler ${talOrd[antalDyr - fundet]}`, { gem: false });

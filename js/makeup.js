@@ -95,7 +95,7 @@
     const billede = Spil.el('div', { class: 'portraet' });
     const paletter = Spil.el('div', { class: 'paletter' });
     const faner = Spil.el('div', { class: 'faner' });
-    const opdater = () => { billede.innerHTML = tegn(tilstand); };
+    const opdater = () => { billede.innerHTML = tegn(tilstand); Spil.lyd('pop'); };
 
     function farveKnapper(liste, noegle, ord) {
       paletter.innerHTML = '';
@@ -160,7 +160,7 @@
         kinder: v(kindFarver), kjole: v(kjoleFarver), pynt: Math.floor(Math.random() * pynt.length), glimmer: Math.random() < 0.5,
       };
       opdater();
-      Spil.sig('Simsalabim!', { gem: false });
+      Spil.sig('Simsalabim!', { gem: false }); Spil.lyd('magi');
     });
     const faerdig = Spil.el('button', { class: 'stor-knap', 'aria-label': 'Færdig' }, '✅');
     faerdig.addEventListener('click', () => Spil.rigtigt(Spil.tilfaeldig(['Hun er så flot!', 'Wow, sikke en flot frisure!', 'Du er en rigtig frisør!'])));

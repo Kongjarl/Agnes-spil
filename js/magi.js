@@ -35,6 +35,7 @@
       k.addEventListener('click', () => {
         if (valgt.length >= 2) return;
         valgt.push(navn);
+        Spil.lyd('pop');
         Spil.sig(navn, { gem: false });
         gryde.firstChild.style.background = farve;
         gryde.classList.remove('hop'); void gryde.offsetWidth; gryde.classList.add('hop');
@@ -43,6 +44,7 @@
           const [ve, vnavn] = Spil.tilfaeldig(vaesner);
           Spil.senere(() => {
             gryde.firstChild.style.background = nyFarve;
+            Spil.lyd('magi');
             resultat.textContent = `${valgt[0]} + ${valgt[1]} = ${nyNavn} ${ve}`;
             const tekst = valgt[0] === valgt[1]
               ? `${valgt[0]} og ${valgt[1]} bliver bare ${nyNavn}. Simsalabim! Der kom ${vnavn}!`
@@ -77,7 +79,8 @@
       if (tryllet) return;
       tryllet = true;
       Spil.sig('Simsalabim!', { gem: false });
-      for (let i = 0; i < antal; i++) Spil.senere(() => { scene.append(Spil.el('span', { class: 't hop' }, dyr[0])); }, 900 + i * 700);
+      Spil.lyd('magi');
+      for (let i = 0; i < antal; i++) Spil.senere(() => { scene.append(Spil.el('span', { class: 't hop' }, dyr[0])); Spil.lyd('pop'); }, 900 + i * 700);
       Spil.senere(spoerg1, 900 + antal * 700 + 300);
     });
 

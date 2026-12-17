@@ -96,10 +96,10 @@
     lærred.addEventListener('pointerdown', e => {
       e.preventDefault();
       const [x, y] = pos(e);
-      if (redskab === 'spand') { fyld(x, y); return; }
+      if (redskab === 'spand') { fyld(x, y); Spil.lyd('pop'); return; }
       if (redskab === 'stempel') {
         c.font = `${Math.min(w, h) / 7}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(stempel, x, y); return;
+        c.fillText(stempel, x, y); Spil.lyd('pop'); return;
       }
       lærred.setPointerCapture(e.pointerId);
       sidste = [x, y];

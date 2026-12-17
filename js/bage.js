@@ -45,10 +45,11 @@
       const k = Spil.el('button', { class: 'stor-knap' }, e);
       k.addEventListener('click', () => {
         const v = valgte.find(x => x.e === e);
-        if (e === fjol[0]) { Spil.sig(`Nej da! Der skal ikke ${fjol[1]} i!`, { gem: false }); k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst'); return; }
-        if (!v) { Spil.sig(`Der skal ikke ${kort} i denne gang`, { gem: false }); k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst'); return; }
+        if (e === fjol[0]) { Spil.sig(`Nej da! Der skal ikke ${fjol[1]} i!`, { gem: false }); Spil.ryst(k); return; }
+        if (!v) { Spil.sig(`Der skal ikke ${kort} i denne gang`, { gem: false }); Spil.ryst(k); return; }
         if (v.har >= v.skal) { Spil.sig(`Vi har nok ${v.kort}`, { gem: false }); return; }
         v.har++;
+        Spil.lyd('pop');
         raekker[valgte.indexOf(v)].children[v.har - 1].classList.add('i');
         skaal.firstChild.append(Spil.el('span', {}, e));
         skaal.classList.remove('hop'); void skaal.offsetWidth; skaal.classList.add('hop');
@@ -72,6 +73,7 @@
     const skaal = Spil.el('button', { class: 'stor-skaal' }, '🥣', Spil.el('span', { class: 'ske' }, '🥄'));
     skaal.addEventListener('click', () => {
       gange++;
+      Spil.lyd('pop');
       skaal.style.transform = `rotate(${gange % 2 ? 12 : -12}deg)`;
       if (gange === 8) { Spil.sig('Dejen er klar! Nu skal den i ovnen', { gem: false }); Spil.senere(() => ovn(o), 2200); }
       else if (gange < 8) Spil.sig(Spil.tilfaeldig(['Rør, rør', 'Rundt og rundt', 'Mere!']), { gem: false });
@@ -106,6 +108,7 @@
       const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
       bund.append(Spil.el('span', { class: 'pynt', style: `left:${x}%;top:${y}%` }, valgt[0]));
       antal[valgt[1]] = (antal[valgt[1]] || 0) + 1;
+      Spil.lyd('pop');
       Spil.sig(`${talOrd[antal[valgt[1]]] || antal[valgt[1]]} ${valgt[1]}`, { gem: false });
     });
     const valg = Spil.el('div', { class: 'valg' });

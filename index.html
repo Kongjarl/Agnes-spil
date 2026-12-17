@@ -10,6 +10,11 @@
 <title>Agnes' spil</title>
 <meta name="claude:search" content="Et dansk børnespil med store billedknapper og oplæst tale. Man kan lege make-up og hår, tælle og regne plus, finde bogstaver, stave ord og tegne eller farvelægge malebøger. Lyst og farverigt, lavet til børn der ikke kan læse endnu.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,6 +25,12 @@
   <div id="stjerner" aria-label="Stjerner">⭐ <span id="antal">0</span></div>
 </header>
 <main id="scene"></main>
+<div id="velkomst">
+  <div class="enhjoerning">🦄</div>
+  <h1>Hej Agnes!</h1>
+  <button id="startknap" aria-label="Start">▶</button>
+</div>
+<div id="bobler" aria-hidden="true"><span>☁️</span><span>☁️</span><span>🫧</span><span>🫧</span><span>✨</span></div>
 <div id="konfetti"></div>
 <script src="js/faelles.js"></script>
 <script src="js/makeup.js"></script>

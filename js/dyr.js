@@ -33,6 +33,7 @@
       k.addEventListener('click', () => {
         if (laast || k.classList.contains('vendt')) return;
         k.classList.add('vendt');
+        Spil.lyd('pop');
         Spil.sig(d.navn, { gem: false });
         vendt.push([k, d]);
         if (vendt.length < 2) return;
@@ -40,6 +41,7 @@
         vendt = [];
         if (d1 === d2) {
           fundet++;
+          Spil.lyd('magi');
           k1.classList.add('par'); k2.classList.add('par');
           if (fundet === par.length) { Spil.rigtigt('Du fandt alle parrene! Sikke en god hukommelse!'); Spil.senere(huskespil, 4000); }
           else Spil.senere(() => Spil.sig(`Et par! To ens. ${d1.bestemt} siger ${d1.lyd}`, { gem: false }), 600);
