@@ -116,9 +116,20 @@
     const faner = Spil.el('div', { class: 'faner' });
     const album = Spil.el('div', { class: 'album' });
     let aktivFane = null;
+    let opgave = null; // "Kopiér looket": { maal, felter }
+    const kopiBoks = Spil.el('div', { class: 'kopi-boks' });
     const opdater = (lyd = true) => {
       portraet.innerHTML = tegn(t);
       Spil.gem('makeup', t);
+      if (opgave && opgave.felter.every(f => t[f.k] === opgave.maal[f.k])) {
+        opgave = null;
+        kopiBoks.classList.add('klaret');
+        Spil.senere(() => {
+          Spil.rigtigt('Præcis som kunden ville have det! Du er en rigtig stylist!');
+          Spil.senere(() => { kopiBoks.innerHTML = ''; kopiBoks.classList.remove('klaret', 'vis'); }, 2500);
+        }, 400);
+        return;
+      }
       if (lyd) {
         Spil.lyd('pop');
         portraet.classList.remove('glimt'); void portraet.offsetWidth; portraet.classList.add('glimt');
@@ -190,8 +201,42 @@
       });
     }
 
+    // Kopiér looket: en kunde viser et look, og man skal lave det samme.
+    const kopiFelter = [
+      { k: 'haar', valg: frisurer.map(f => [f.navn.toLowerCase(), f.id]) },
+      { k: 'haarFarve', valg: haarFarver, ord: 'hår' },
+      { k: 'laeber', valg: laebeFarver, ord: 'læbestift' },
+      { k: 'kjole', valg: kjoleFarver, ord: 'kjole' },
+      { k: 'skygge', valg: skyggeFarver.filter(x => x[1]), ord: 'øjenskygge' },
+      { k: 'oejne', valg: oejenFarver, ord: 'øjne' },
+      { k: 'oere', valg: oereringe.filter(x => x[1]), ord: 'øreringe' },
+      { k: 'pynt', valg: pynt.map((x, i) => [x.navn, i]).filter(x => x[1] > 0) },
+    ];
+    const beskriv = f => { const v = f.valg.find(x => x[1] === opgave.maal[f.k]); return v ? (f.ord ? `${v[0]} ${f.ord}` : v[0]) : ''; };
+    const sigOpgave = () => {
+      if (!opgave) return;
+      const mangler = opgave.felter.filter(f => t[f.k] !== opgave.maal[f.k]).map(beskriv);
+      Spil.sig('Kunden vil gerne have ' + (mangler.length === 1 ? mangler[0] : mangler.slice(0, -1).join(', ') + ' og ' + mangler[mangler.length - 1]), { gem: false });
+    };
+    function nyOpgave() {
+      const n = Spil.brugNiveau('makeup-kopi', 4);
+      const felter = Spil.bland(kopiFelter).slice(0, n + 1);
+      const maal = { ...t };
+      for (const f of felter) maal[f.k] = Spil.tilfaeldig(f.valg.filter(x => x[1] !== t[f.k]))[1];
+      opgave = { maal, felter };
+      kopiBoks.innerHTML = '';
+      const kort = Spil.el('button', { class: 'foto kopi-maal', 'aria-label': 'Kundens look' });
+      kort.innerHTML = tegn(maal, true);
+      kort.addEventListener('click', sigOpgave);
+      kopiBoks.append(Spil.el('span', { class: 'kopi-maerke' }, '🎯'), kort);
+      kopiBoks.classList.remove('klaret'); kopiBoks.classList.add('vis');
+      Spil.lyd('start');
+      Spil.sig('En kunde vil gerne se sådan ud. Kan du lave det samme look? Tryk på kunden for at høre, hvad der mangler');
+    }
+
     const knap = (ikon, navn, fn) => { const k = Spil.el('button', { class: 'stor-knap', 'aria-label': navn }, ikon); k.addEventListener('click', fn); return k; };
     const knapper = Spil.el('div', { class: 'makeup-knapper' },
+      knap('🎯', 'Kopiér looket', nyOpgave),
       knap('🎲', 'Overrask mig', () => {
         const v = l => Spil.tilfaeldig(l)[1];
         t = { haar: Spil.tilfaeldig(frisurer).id, haarFarve: v(haarFarver), hud: t.hud, oejne: v(oejenFarver), laeber: v(laebeFarver), skygge: v(skyggeFarver),
@@ -211,7 +256,7 @@
     );
 
     Spil.scene.append(Spil.el('div', { class: 'makeup' },
-      Spil.el('div', { class: 'spejl-side' }, spejl, album),
+      Spil.el('div', { class: 'spejl-side' }, spejl, kopiBoks, album),
       Spil.el('div', { class: 'vaerktoej' }, faner, paletter, knapper)));
     opdater(false);
     visAlbum();

@@ -7,13 +7,40 @@
     ['🐸', 'frø', 'frøen', 'kvæk kvæk'], ['🐭', 'mus', 'musen', 'pip pip'], ['🐝', 'bi', 'bien', 'bzzz'],
     ['🐍', 'slange', 'slangen', 'ssssss'], ['🐺', 'ulv', 'ulven', 'auuuu'], ['🐴', 'hest', 'hesten', 'ihihihi'],
   ].map(([e, navn, bestemt, lyd]) => ({ e, navn, bestemt, lyd }));
+  // Hvor bor dyret?
+  const hjem = {
+    gaard: { e: '🚜', navn: 'på bondegården' }, skov: { e: '🌲', navn: 'i skoven' },
+    hav: { e: '🌊', navn: 'i havet' }, afrika: { e: '🌍', navn: 'i Afrika' },
+  };
+  const boere = [
+    ['🐮', 'koen', 'gaard'], ['🐷', 'grisen', 'gaard'], ['🐑', 'fåret', 'gaard'], ['🐓', 'hanen', 'gaard'], ['🐴', 'hesten', 'gaard'],
+    ['🦊', 'ræven', 'skov'], ['🦔', 'pindsvinet', 'skov'], ['🐿️', 'egernet', 'skov'], ['🦉', 'uglen', 'skov'], ['🦌', 'hjorten', 'skov'],
+    ['🐳', 'hvalen', 'hav'], ['🐙', 'blæksprutten', 'hav'], ['🦀', 'krabben', 'hav'], ['🐬', 'delfinen', 'hav'], ['🦈', 'hajen', 'hav'],
+    ['🦁', 'løven', 'afrika'], ['🦒', 'giraffen', 'afrika'], ['🐘', 'elefanten', 'afrika'], ['🦓', 'zebraen', 'afrika'], ['🦛', 'flodhesten', 'afrika'],
+  ].map(([e, navn, h]) => ({ e, navn, h }));
+
+  function hvorBor() {
+    Spil.ryd();
+    const n = Spil.brugNiveau('dyr-hjem', 3);
+    // Niveau 1: to steder. Niveau 2: tre. Niveau 3: alle fire.
+    const steder = Spil.bland(Object.keys(hjem));
+    const d = Spil.tilfaeldig(boere);
+    const valgte = Spil.bland([d.h, ...steder.filter(h => h !== d.h).slice(0, n)]);
+    Spil.sig(`Hvor bor ${d.navn}?`);
+    const svar = Spil.svarKnapper(valgte.map(h => ({ vis: hjem[h].e, id: h })), d.h,
+      () => { Spil.rigtigt(`Ja! ${d.navn} bor ${hjem[d.h].navn}!`); Spil.senere(hvorBor, 3000); },
+      m => Spil.sig(`Nej, ${d.navn} bor ikke ${hjem[m.id].navn}. Prøv igen`, { gem: false }));
+    svar.classList.add('dyr-svar');
+    Spil.scene.append(Spil.el('div', { class: 'billede', onclick: () => Spil.gentag() }, d.e), Spil.el('div', { class: 'spoergsmaal' }, '🏠 ?'), svar);
+  }
 
   function lyde() {
     Spil.ryd();
+    const n = Spil.brugNiveau('dyr-lyd', 3);
     const d = Spil.tilfaeldig(dyr);
     const sp = `Hvem siger ${d.lyd}?`;
     Spil.sig(sp);
-    const muligheder = Spil.bland([d, ...Spil.bland(dyr.filter(x => x !== d)).slice(0, 2)]).map(x => ({ vis: x.e, id: x.e, x }));
+    const muligheder = Spil.bland([d, ...Spil.bland(dyr.filter(x => x !== d)).slice(0, n + 1)]).map(x => ({ vis: x.e, id: x.e, x }));
     const svar = Spil.svarKnapper(muligheder, d.e,
       () => { Spil.rigtigt(`Ja! ${d.bestemt} siger ${d.lyd}!`); Spil.senere(lyde, 3000); },
       m => Spil.sig(`Nej, det er ${m.x.bestemt}. ${m.x.bestemt} siger ${m.x.lyd}. Prøv igen`, { gem: false }));
@@ -23,10 +50,11 @@
 
   function huskespil() {
     Spil.ryd();
+    const n = Spil.brugNiveau('dyr-huske', 4);
     Spil.sig('Find to ens dyr! Vend to kort');
-    const par = Spil.bland(dyr).slice(0, 6);
+    const par = Spil.bland(dyr).slice(0, [4, 6, 8, 10][n - 1]);
     const kort = Spil.bland([...par, ...par]);
-    const braet = Spil.el('div', { class: 'huske' });
+    const braet = Spil.el('div', { class: 'huske par' + par.length });
     let vendt = [], fundet = 0, laast = false;
     kort.forEach(d => {
       const k = Spil.el('button', { class: 'kort' }, Spil.el('span', { class: 'for' }, d.e), Spil.el('span', { class: 'bag' }, '⭐'));
@@ -59,6 +87,7 @@
     start() {
       Spil.undermenu('Hvad vil du lege?', [
         { ikon: '🔊', navn: 'Hvem siger det?', start: lyde },
+        { ikon: '🏠', navn: 'Hvor bor dyret?', start: hvorBor },
         { ikon: '🃏', navn: 'Huskespil', start: huskespil },
       ]);
     },
