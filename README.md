@@ -9,6 +9,10 @@ Et sjovt og lærerigt spil på dansk til Agnes (6 år). Alt bliver læst højt, 
 - 🔢 Matematik – tælle til 10 og plus op til 10 (tryk på tingene for at tælle højt)
 - 🔤 Dansk – find første bogstav, og skriv ord (bl.a. AGNES)
 - 🎨 Tegne – farvekridt, pensel, malespand, stempler og malebøger
-- 🙈 Gemmeleg, 🧁 Bage, ❓ Gætteri, 🪄 Magi, 🐶 Dyr – kommer snart
+- 🙈 Gemmeleg – find dyrene der gemmer sig i haven (bliver sværere for hver runde)
+- 🧁 Bage – kage, muffins eller pizza: følg billedopskriften, rør, bag (tæl ned) og pynt
+- ❓ Gætteri – "Hvem er jeg?" med ledetråde læst højt
+- 🪄 Magi – trylledrik (bland farver, find alle 6) og tryllehat (tælle og minus)
+- 🐶 Dyr – hvem siger det? og huskespil
 
 Stjerner gemmes på enheden. Ingen login, ingen reklamer, intet internet nødvendigt.

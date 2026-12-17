@@ -98,3 +98,64 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
   .ting { font-size: 46px; }
 }
 .paletter button svg { width: 100%; height: 100%; display: block; }
+
+/* Gemmeleg */
+.find-liste { display: flex; justify-content: center; gap: 14px; font-size: 52px; margin-bottom: 8px; }
+.find-liste span { filter: grayscale(1) brightness(.4); opacity: .5; transition: all .4s; }
+.find-liste span.fundet { filter: none; opacity: 1; animation: hop .5s; }
+.have {
+  position: relative; max-width: 900px; height: min(62vh, 560px); margin: 0 auto; border-radius: 30px; overflow: hidden;
+  background: linear-gradient(#bfe7ff 0 26%, #8fd77a 26% 100%);
+}
+.have::before { content: '☁️'; position: absolute; left: 8%; top: 2%; font-size: 60px; opacity: .9; }
+.have::after { content: '☀️'; position: absolute; right: 4%; top: 1%; font-size: 60px; }
+.gemmested { position: absolute; transform: translate(-50%, -50%); background: none; width: 120px; height: 120px; padding: 0; }
+.gemmested .ting1 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 96px; z-index: 2; transition: transform .35s; }
+.gemmested .dyr { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 60px; z-index: 1; }
+.gemmested.aaben .ting1 { transform: translateX(55%) rotate(18deg); }
+.gemmested.aaben .dyr { animation: hop .6s; }
+@media (max-width: 600px) { .gemmested { width: 80px; height: 80px; } .gemmested .ting1 { font-size: 64px; } .gemmested .dyr { font-size: 42px; } }
+
+/* Bage */
+.bage-top { display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap; }
+.opskrift { background: #fff; border-radius: 22px; padding: 14px 20px; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.opskrift .raekke { font-size: 52px; display: flex; gap: 6px; }
+.opskrift .raekke span { filter: grayscale(1); opacity: .3; transition: all .3s; }
+.opskrift .raekke span.i { filter: none; opacity: 1; }
+.skaal { position: relative; font-size: 170px; line-height: 1; }
+.skaal .indhold { position: absolute; left: 18%; right: 18%; top: 30%; display: flex; flex-wrap: wrap; justify-content: center; font-size: 30px; z-index: 2; }
+.hylde { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; padding: 16px; background: #e8c9a1; border-radius: 22px; max-width: 800px; margin-inline: auto; box-shadow: 0 8px 0 #b98b5a; }
+.stor-skaal { display: block; margin: 20px auto; font-size: 220px; background: none; position: relative; transition: transform .15s; }
+.stor-skaal .ske { position: absolute; font-size: 110px; right: -10px; top: -10px; }
+.ovn { text-align: center; font-size: 120px; margin-top: 40px; }
+.ovn-tal { font-size: 160px; font-weight: 800; color: #b0368a; }
+.bund { position: relative; margin: 0 auto 10px; touch-action: none; cursor: pointer; }
+.bund .pynt { position: absolute; transform: translate(-50%, -50%); font-size: 44px; pointer-events: none; animation: hop .4s; }
+.bund.kage { width: min(420px, 85vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#ffc4e0 0 64%, #ff8cc0 65% 72%, #8a5a3c 73% 100%); box-shadow: 0 10px 0 #5e3b26; }
+.bund.muffin { width: min(340px, 75vw); aspect-ratio: 1; border-radius: 50% 50% 18px 18px / 60% 60% 18px 18px; background: linear-gradient(#fff0f6 0 50%, #7cc6ff 50% 100%); box-shadow: 0 10px 0 #4d9bd6; }
+.bund.pizza { width: min(420px, 85vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#e8452c 0 62%, #f2c26b 63% 100%); box-shadow: 0 10px 0 #c79b4a; }
+
+/* Gætteri */
+.hint-prikker { text-align: center; font-size: 36px; letter-spacing: 6px; }
+
+/* Magi */
+.samling { display: flex; justify-content: center; gap: 10px; margin-bottom: 6px; }
+.samling span { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #9a86b0; border: 3px solid #fff; }
+.samling span.fundet { animation: hop .5s; }
+.gryde { position: relative; width: 240px; height: 210px; margin: 10px auto 0; }
+.gryde .pot { position: absolute; left: 0; right: 0; top: 18%; bottom: 22%; background: #2d2324; border-radius: 30% 30% 50% 50% / 20% 20% 80% 80%; }
+.gryde .drik { position: absolute; left: 4%; right: 4%; top: 10%; height: 22%; border-radius: 50%; background: #6b5a7a; border: 8px solid #2d2324; z-index: 2; transition: background .6s; box-shadow: 0 -6px 26px 6px rgba(255,255,255,.55); }
+.gryde .ild { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: 40px; }
+.flaske { width: 110px; height: 130px; border-radius: 26px; font-size: 70px; background: var(--f); box-shadow: 0 7px 0 rgba(0,0,0,.2); }
+.flaske:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.ting .t.vaek { transition: all .6s; transform: translateY(80px) scale(0); opacity: 0; }
+
+/* Dyr: huskespil */
+.huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 640px; margin: 10px auto; }
+.kort { aspect-ratio: 1; border-radius: 22px; position: relative; background: none; perspective: 600px; padding: 0; }
+.kort span { position: absolute; inset: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .4s; box-shadow: 0 5px 0 rgba(0,0,0,.12); }
+.kort .for { background: #fff; font-size: clamp(40px, 10vw, 80px); transform: rotateY(180deg); }
+.kort .bag { background: linear-gradient(135deg, #ff9ccf, #b58cff); font-size: 44px; }
+.kort.vendt .for { transform: rotateY(0); }
+.kort.vendt .bag { transform: rotateY(-180deg); }
+.kort.par .for { background: #b8f0c0; }

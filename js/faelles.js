@@ -24,10 +24,11 @@ const Spil = {
   gentag() { if (this.sidsteTale) this.sig(this.sidsteTale); },
 
   // ---------- Stjerner ----------
-  hentStjerner() { return parseInt(localStorage.getItem('agnes-stjerner') || '0', 10); },
+  hentStjerner() { try { return parseInt(localStorage.getItem('agnes-stjerner') || '0', 10); } catch (e) { return this._stjerner || 0; } },
   visStjerner() { document.getElementById('antal').textContent = this.hentStjerner(); },
   giveStjerne() {
-    localStorage.setItem('agnes-stjerner', String(this.hentStjerner() + 1));
+    this._stjerner = this.hentStjerner() + 1;
+    try { localStorage.setItem('agnes-stjerner', String(this._stjerner)); } catch (e) {}
     this.visStjerner();
     const el = document.getElementById('stjerner');
     el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
@@ -86,6 +87,26 @@ const Spil = {
     for (const b of boern) if (b != null) e.append(b);
     return e;
   },
+  // Store svarknapper. muligheder: [{vis, id}], rigtigId. vedRigtig(knap) / vedForkert(mulighed, knap).
+  svarKnapper(muligheder, rigtigId, vedRigtig, vedForkert) {
+    const boks = this.el('div', { class: 'valg' });
+    let faerdig = false;
+    for (const m of muligheder) {
+      const k = this.el('button', { class: 'stor-knap' }, m.vis);
+      k.addEventListener('click', () => {
+        if (faerdig) return;
+        if (m.id === rigtigId) { faerdig = true; k.classList.add('rigtig'); vedRigtig(k); }
+        else if (vedForkert) { vedForkert(m, k); k.classList.remove('ryst'); void k.offsetWidth; k.classList.add('ryst'); }
+        else this.forkert(k);
+      });
+      boks.append(k);
+    }
+    return boks;
+  },
+  // Gem/hent små ting på enheden (tåler at localStorage mangler).
+  gem(noegle, v) { try { localStorage.setItem('agnes-' + noegle, JSON.stringify(v)); } catch (e) {} },
+  hent(noegle, std) { try { const v = localStorage.getItem('agnes-' + noegle); return v == null ? std : JSON.parse(v); } catch (e) { return std; } },
+
   // Menu med to (eller flere) store valg inde i et spil.
   undermenu(spoergsmaal, valg) {
     this.ryd();
