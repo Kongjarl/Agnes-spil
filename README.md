@@ -14,5 +14,6 @@ Et sjovt og lærerigt spil på dansk til Agnes (6 år). Alt bliver læst højt, 
 - ❓ Gætteri – "Hvem er jeg?" med ledetråde læst højt
 - 🪄 Magi – trylledrik (bland farver, find alle 6) og tryllehat (tælle og minus)
 - 🐶 Dyr – hvem siger det? og huskespil
+- 📖 Historier – 4 billedbøger der læses højt, med valg undervejs og et spørgsmål til sidst
 
 Stjerner gemmes på enheden. Ingen login, ingen reklamer, intet internet nødvendigt.

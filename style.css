@@ -20,7 +20,9 @@ body.paa-start #hjem, body.paa-start #gentag { visibility: hidden; }
 main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20px; }
 
 /* Startskærm */
-.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc(100dvh - 170px)); margin: 0 auto; }
+.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc((100dvh - 200px) * .87)); margin: 0 auto; }
+.gitter .flise.bred { grid-column: 1 / -1; aspect-ratio: auto; height: auto; flex-direction: row; gap: 18px; padding: 10px; font-size: clamp(36px, min(8vw, 7dvh), 64px); }
+.gitter .flise.bred small { font-size: clamp(20px, 3.6vw, 32px); margin: 0; }
 .flise {
   position: relative; aspect-ratio: 1; border-radius: 32px; background: var(--f, #fff);
   border: 5px solid #fff;
@@ -217,13 +219,15 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 /* Ældre iPads (uden aspect-ratio / dvh) */
 @supports not (aspect-ratio: 1) {
   .flise { height: 30vw; max-height: 230px; }
+  .gitter .flise.bred { height: auto; }
   .menu-valg .flise { height: 220px; }
   .kort { height: 20vw; max-height: 150px; }
   .bund.kage, .bund.pizza { height: min(420px, 85vw); }
   .bund.muffin { height: min(340px, 75vw); }
 }
 @supports not (height: 1dvh) {
-  .gitter { max-width: min(760px, calc(100vh - 170px)); }
+  .gitter { max-width: min(760px, calc((100vh - 200px) * .87)); }
+  .gitter .flise.bred { font-size: 48px; }
   .flise { font-size: clamp(40px, 10vw, 88px); }
 }
 
@@ -231,3 +235,28 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 #fejl { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: 16px; display: none; }
 #fejl.vis { display: block; }
 #fejl small { display: block; color: #8a7a99; margin-top: 6px; font-weight: 500; word-break: break-word; }
+
+/* Historier */
+.boghylde { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 760px; margin: 0 auto; }
+.bog-knap { background: var(--f); border: 5px solid #fff; border-radius: 26px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 7px 0 rgba(0,0,0,.12); }
+.bog-knap:active { transform: scale(.96); }
+.bog-ikon { font-size: 84px; line-height: 1; }
+.bog-titel { font-size: 22px; font-weight: 700; color: #4a3660; }
+.bog { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 30px; padding: 16px; box-shadow: 0 8px 0 rgba(0,0,0,.1); }
+.bog-billede { height: min(36vh, 320px); border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: clamp(56px, min(12vw, 12vh), 120px); }
+.bog-billede span { animation: hop .6s backwards; }
+.bog-tekst { font-size: clamp(20px, 3vw, 28px); line-height: 1.45; margin: 16px 8px 6px; color: #3d2b52; font-weight: 500; }
+.bog-prikker { text-align: right; color: #a898b8; font-size: 16px; margin-right: 8px; }
+.bog-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+.bog-nav .stor-knap { height: 92px; min-width: 92px; font-size: 44px; }
+.bog-nav .frem { background: #ff5fa8; color: #fff; box-shadow: 0 7px 0 #c0397d; }
+.bog-nav .valg-knap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 110px; background: #fff3fa; }
+.bog-nav .valg-knap small { font-size: 20px; }
+@media (max-width: 600px) { .boghylde { grid-template-columns: 1fr; } .bog-ikon { font-size: 60px; } }
+
+/* iPad på langs: 5 fliser pr. række, så alt kan ses uden at scrolle */
+@media (orientation: landscape) and (min-width: 900px) {
+  .gitter { grid-template-columns: repeat(5, 1fr); max-width: min(1040px, calc((100dvh - 200px) * 2.5 + 64px)); }
+  .gitter .flise.bred { grid-column: auto; aspect-ratio: 1; flex-direction: column; gap: 0; padding: 0; font-size: clamp(40px, min(12vw, 11dvh), 88px); }
+  .gitter .flise.bred small { font-size: clamp(15px, 2.9vw, 24px); margin-top: 4px; }
+}

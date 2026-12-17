@@ -9,6 +9,7 @@ const aktiviteter = [
   { id: 'magi', ikon: '🪄', navn: 'Magi', f: '#f3d1ff' },
   { id: 'dyr', ikon: '🐶', navn: 'Dyr', f: '#d6f3ee' },
   { id: 'tegne', ikon: '🎨', navn: 'Tegne', f: '#ffd9d1' },
+  { id: 'historier', ikon: '📖', navn: 'Historier', f: '#fff0c9', bred: true },
 ];
 
 function visStart() {
@@ -19,7 +20,7 @@ function visStart() {
   for (const a of aktiviteter) {
     const klar = !!Spil.spil[a.id];
     gitter.append(Spil.el('button', {
-      class: 'flise' + (klar ? '' : ' snart'), style: `--f:${a.f}`,
+      class: 'flise' + (klar ? '' : ' snart') + (a.bred ? ' bred' : ''), style: `--f:${a.f}`,
       onclick: () => {
         if (!klar) { Spil.sig(a.navn + '. Det kommer snart!', { gem: false }); return; }
         Spil.lyd('pop');
