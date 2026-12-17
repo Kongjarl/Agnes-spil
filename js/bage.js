@@ -78,7 +78,7 @@
       if (gange === 8) { Spil.sig('Dejen er klar! Nu skal den i ovnen', { gem: false }); Spil.senere(() => ovn(o), 2200); }
       else if (gange < 8) Spil.sig(Spil.tilfaeldig(['Rør, rør', 'Rundt og rundt', 'Mere!']), { gem: false });
     });
-    Spil.scene.append(Spil.el('div', { class: 'spoergsmaal' }, '🥄 🔄'), skaal);
+    Spil.scene.append(Spil.el('div', { class: 'spoergsmaal bage-roer-tekst' }, '👆 🔄'), skaal);
   }
 
   // Trin 3: ovnen tæller ned.

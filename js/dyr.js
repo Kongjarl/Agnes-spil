@@ -17,7 +17,7 @@
     const svar = Spil.svarKnapper(muligheder, d.e,
       () => { Spil.rigtigt(`Ja! ${d.bestemt} siger ${d.lyd}!`); Spil.senere(lyde, 3000); },
       m => Spil.sig(`Nej, det er ${m.x.bestemt}. ${m.x.bestemt} siger ${m.x.lyd}. Prøv igen`, { gem: false }));
-    svar.querySelectorAll('.stor-knap').forEach(k => { k.style.height = '150px'; k.style.minWidth = '150px'; k.style.fontSize = '96px'; });
+    svar.classList.add('dyr-svar');
     Spil.scene.append(Spil.el('div', { class: 'billede', onclick: () => Spil.gentag() }, '🔊'), Spil.el('div', { class: 'spoergsmaal' }, `"${d.lyd}"`), svar);
   }
 
