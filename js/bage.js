@@ -120,15 +120,6 @@
     const opdater = () => bestilt.forEach((b, i) => bestEl[i].classList.toggle('ok', (antal[b.p[1]] || 0) === b.skal));
     const bund = Spil.el('div', { class: 'bund ' + o.bund });
     bund.addEventListener('pointerdown', e => {
-      // Tryk på en pynt for at tage den af igen.
-      if (e.target.classList.contains('pynt')) {
-        const navn = e.target.dataset.navn;
-        e.target.remove();
-        antal[navn]--;
-        Spil.lyd('pop'); opdater();
-        Spil.sig(`${talOrd[antal[navn]] || antal[navn]} ${navn}`, { gem: false });
-        return;
-      }
       const r = bund.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
       bund.append(Spil.el('span', { class: 'pynt', 'data-navn': valgt[1], style: `left:${x}%;top:${y}%` }, valgt[0]));
@@ -147,13 +138,24 @@
       });
       valg.append(k);
     }
+    // Fortryd: tag den sidste pynt af igen.
+    const fortryd = Spil.el('button', { class: 'stor-knap', 'aria-label': 'Tag den sidste af' }, '↩️');
+    fortryd.addEventListener('click', () => {
+      const sidste = [...bund.querySelectorAll('.pynt')].pop();
+      if (!sidste) return;
+      const navn = sidste.dataset.navn;
+      sidste.remove(); antal[navn]--;
+      Spil.lyd('pop'); opdater();
+      Spil.sig(`${talOrd[antal[navn]] || antal[navn]} ${navn}`, { gem: false });
+    });
+    valg.append(fortryd);
     const faerdig = Spil.el('button', { class: 'stor-knap' }, '✅');
     faerdig.addEventListener('click', () => {
       const mangler = bestilt.find(b => (antal[b.p[1]] || 0) !== b.skal);
       if (mangler) {
         const har = antal[mangler.p[1]] || 0;
         Spil.ryst(faerdig);
-        Spil.sig(`Kunden ville have ${talOrd[mangler.skal]} ${mangler.p[1]}. Der er ${talOrd[har] || har}. ` + (har > mangler.skal ? 'Tryk på en for at tage den af' : 'Læg lidt flere på'), { gem: false });
+        Spil.sig(`Kunden ville have ${talOrd[mangler.skal]} ${mangler.p[1]}. Der er ${talOrd[har] || har}. ` + (har > mangler.skal ? 'Tryk på pilen for at tage en af' : 'Læg lidt flere på'), { gem: false });
         return;
       }
       if (bestilt.length) Spil.sig('Kunden er glad!', { gem: false });

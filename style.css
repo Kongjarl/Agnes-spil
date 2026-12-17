@@ -276,6 +276,7 @@ body:not(.paa-start) #indstil { display: none; }
 
 /* ================= Layout v2: centrer indholdet og skaler efter skærmen ================= */
 :root { --u: min(1.25vw, 1vh); }
+@media (orientation: landscape) { :root { --u: min(1.1vw, 1.3vh); } }
 main#scene { display: flex; flex-direction: column; }
 main#scene > :first-child { margin-top: auto; }
 main#scene > :last-child { margin-bottom: auto; }
@@ -435,7 +436,7 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .bestilling .best { display: flex; align-items: center; gap: 6px; }
 .bestilling .best.ok { background: #b8f0c0; border-radius: 14px; padding: 0 8px; }
 .opskrift .raekke .tal { font-weight: 700; color: #7a3fd1; margin-right: 6px; }
-.bund .pynt { pointer-events: auto; }
+
 .opskrift .raekke { cursor: pointer; }
 .opskrift .raekke .tal, .opskrift .raekke .ikon { filter: none; opacity: 1; }
 .opskrift .raekke.skjult { align-items: center; }
@@ -454,3 +455,17 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .pynt-valg { flex-wrap: nowrap; }
 .pynt-valg .stor-knap { min-width: 0; width: clamp(64px, calc(12 * var(--u)), 120px); height: clamp(64px, calc(12 * var(--u)), 120px); font-size: clamp(36px, calc(7 * var(--u)), 70px); padding: 0; }
 .gaet-svar:has(> :nth-child(5)), .dyr-svar:has(> :nth-child(5)) { flex-wrap: nowrap; max-width: none; }
+@media (orientation: landscape) { .billede { font-size: clamp(100px, calc(19 * var(--u)), 220px); } }
+@media (orientation: landscape) {
+  .bund.kage, .bund.pizza { width: min(85vw, calc(58 * var(--u)), 600px, calc(100vh - 300px)); }
+  .bund.muffin { width: min(75vw, calc(48 * var(--u)), 480px, calc(100vh - 320px)); }
+  .bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px, calc(100vh - 380px)); }
+  .bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px, calc(100vh - 400px)); }
+}
+.tryllehat ~ .ting { font-size: clamp(40px, calc(7 * var(--u)), 80px); max-width: min(900px, 94vw); }
+@media (orientation: landscape) { .stor-skaal.tryllehat { font-size: clamp(90px, calc(13 * var(--u)), 150px); margin: 0 auto; } }
+/* Mange ting (over 10): på langs lægges de i rækker af ti (to femmere side om side) og bliver lidt mindre. */
+@media (orientation: landscape) {
+  .ting .gruppe.femmer:has(> :nth-child(11)) { grid-template-columns: repeat(5, auto) 0.3em repeat(5, auto); font-size: .8em; }
+  .ting .gruppe.femmer:has(> :nth-child(11)) > :nth-child(10n + 6) { grid-column-start: 7; }
+}
