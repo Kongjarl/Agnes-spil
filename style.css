@@ -78,17 +78,32 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .bogstaver .stor-knap { min-width: 92px; height: 92px; font-size: 52px; }
 
 /* Make-up */
-.makeup { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
-.portraet svg { width: min(400px, 90vw); height: auto; background: #fff6; border-radius: 30px; }
-.vaerktoej { display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
+.makeup { display: flex; gap: 18px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.spejl-side { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.spejl {
+  position: relative; padding: 26px; border-radius: 200px 200px 36px 36px;
+  background: radial-gradient(circle, #fffbe0 0 6px, #ffd86b 7px 9px, transparent 12px) 0 0 / 44px 44px, linear-gradient(#ffd0e6, #f6b3d6);
+  box-shadow: 0 10px 0 #d98bb6, 0 0 40px rgba(255, 216, 107, .55);
+}
+.portraet svg { display: block; width: min(380px, 80vw, 52vh); height: auto; border-radius: 180px 180px 20px 20px; background: radial-gradient(circle at 30% 20%, #ffffff, #e7f4ff 60%, #d5e6ff); }
+.portraet.glimt svg { animation: glimt .45s; }
+@keyframes glimt { 50% { filter: brightness(1.15) saturate(1.15); transform: scale(1.015); } }
+.spejl .blink { position: absolute; inset: 26px; border-radius: 180px 180px 20px 20px; background: #fff; opacity: 0; pointer-events: none; }
+.spejl.flash .blink { animation: flash .6s; }
+@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.album { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
+.album .foto { width: 64px; height: 74px; padding: 3px; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.15); transform: rotate(-3deg); }
+.album .foto:nth-child(even) { transform: rotate(3deg); }
+.album .foto svg { width: 100%; height: 100%; display: block; }
+.vaerktoej { display: flex; flex-direction: column; gap: 12px; max-width: 424px; }
 .faner { display: flex; gap: 8px; flex-wrap: wrap; }
-.faner button { width: 64px; height: 64px; border-radius: 18px; font-size: 34px; background: #fff8; }
+.faner button { width: 62px; height: 62px; border-radius: 18px; font-size: 32px; background: #fff8; }
 .faner button.valgt { background: #fff; box-shadow: 0 0 0 4px #b0368a; }
-.paletter { display: flex; gap: 10px; flex-wrap: wrap; background: #fff8; border-radius: 22px; padding: 12px; min-height: 90px; }
-.paletter button { width: 66px; height: 66px; border-radius: 50%; font-size: 36px; background: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.paletter { display: flex; gap: 10px; flex-wrap: wrap; background: #fff9; border-radius: 22px; padding: 12px; min-height: 94px; }
+.paletter button { width: 66px; height: 66px; border-radius: 50%; font-size: 34px; background: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.15); padding: 0; overflow: hidden; }
+.paletter button.valgt { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #b0368a; }
 .makeup-knapper { display: flex; gap: 10px; }
-.makeup-knapper .stor-knap { height: 80px; font-size: 40px; flex: 1; }
-
+.makeup-knapper .stor-knap { height: 80px; font-size: 40px; flex: 1; min-width: 0; }
 /* Tegne */
 .tegne { display: flex; flex-direction: column; height: 100%; gap: 10px; }
 .tegne canvas { flex: 1; width: 100%; min-height: 200px; background: #fff; border-radius: 24px; touch-action: none; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
@@ -133,8 +148,11 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .hylde { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; padding: 16px; background: #e8c9a1; border-radius: 22px; max-width: 800px; margin-inline: auto; box-shadow: 0 8px 0 #b98b5a; }
 .stor-skaal { display: block; margin: 20px auto; font-size: 220px; background: none; position: relative; transition: transform .15s; }
 .stor-skaal .ske { position: absolute; font-size: 110px; right: -10px; top: -10px; }
-.ovn { text-align: center; font-size: 120px; margin-top: 40px; }
-.ovn-tal { font-size: 160px; font-weight: 800; color: #b0368a; }
+.ovn { width: min(360px, 80vw); margin: 30px auto 0; background: #e9e4ef; border-radius: 30px; padding: 18px; box-shadow: 0 10px 0 #b9b0c6; text-align: center; }
+.ovn-knapper { font-size: 26px; text-align: right; }
+.ovn-vindue { height: 190px; margin: 10px 0; border-radius: 20px; border: 10px solid #8d8399; display: flex; align-items: center; justify-content: center; font-size: 110px;
+  background: linear-gradient(#2d2324, #4a2c1c); box-shadow: inset 0 0 40px calc(var(--h, 0) * 50px) #ff9a3c; transition: box-shadow 1s; }
+.ovn-tal { font-size: 90px; font-weight: 700; color: #b0368a; line-height: 1; }
 .bund { position: relative; margin: 0 auto 10px; touch-action: none; cursor: pointer; }
 .bund .pynt { position: absolute; transform: translate(-50%, -50%); font-size: 44px; pointer-events: none; animation: hop .4s; }
 .bund.kage { width: min(420px, 85vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#ffc4e0 0 64%, #ff8cc0 65% 72%, #8a5a3c 73% 100%); box-shadow: 0 10px 0 #5e3b26; }
@@ -157,14 +175,16 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .ting .t.vaek { transition: all .6s; transform: translateY(80px) scale(0); opacity: 0; }
 
 /* Dyr: huskespil */
-.huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 640px; margin: 10px auto; }
-.kort { aspect-ratio: 1; border-radius: 22px; position: relative; background: none; perspective: 600px; padding: 0; }
-.kort span { position: absolute; inset: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .4s; box-shadow: 0 5px 0 rgba(0,0,0,.12); }
-.kort .for { background: #fff; font-size: clamp(40px, 10vw, 80px); transform: rotateY(180deg); }
-.kort .bag { background: linear-gradient(135deg, #ff9ccf, #b58cff); font-size: 44px; }
-.kort.vendt .for { transform: rotateY(0); }
-.kort.vendt .bag { transform: rotateY(-180deg); }
-.kort.par .for { background: #b8f0c0; }
+.huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: min(640px, calc((100vh - 140px) * 1.33)); margin: 10px auto; }
+.kort { aspect-ratio: 1; border-radius: 22px; position: relative; padding: 0; background: linear-gradient(135deg, #ff9ccf, #b58cff); box-shadow: 0 5px 0 rgba(0,0,0,.12); transition: transform .2s; }
+.kort span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.kort .for { display: none; font-size: clamp(40px, 9vw, 80px); }
+.kort .bag { font-size: 44px; }
+.kort.vendt { background: #fff; animation: vend .3s; }
+.kort.vendt .for { display: flex; }
+.kort.vendt .bag { display: none; }
+.kort.par { background: #b8f0c0; }
+@keyframes vend { 0% { transform: scaleX(.1); } 100% { transform: scaleX(1); } }
 
 /* Velkomst */
 #velkomst {
@@ -192,4 +212,17 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Ældre iPads (uden aspect-ratio / dvh) */
+@supports not (aspect-ratio: 1) {
+  .flise { height: 30vw; max-height: 230px; }
+  .menu-valg .flise { height: 220px; }
+  .kort { height: 20vw; max-height: 150px; }
+  .bund.kage, .bund.pizza { height: min(420px, 85vw); }
+  .bund.muffin { height: min(340px, 75vw); }
+}
+@supports not (height: 1dvh) {
+  .gitter { max-width: min(760px, calc(100vh - 170px)); }
+  .flise { font-size: clamp(40px, 10vw, 88px); }
 }

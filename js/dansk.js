@@ -4,7 +4,7 @@
     ['abe', '🐒'], ['bil', '🚗'], ['cykel', '🚲'], ['due', '🕊️'], ['elefant', '🐘'], ['fisk', '🐟'],
     ['giraf', '🦒'], ['hund', '🐶'], ['is', '🍦'], ['jordbær', '🍓'], ['kat', '🐱'], ['løve', '🦁'],
     ['mus', '🐭'], ['næse', '👃'], ['orm', '🪱'], ['pige', '👧'], ['regnbue', '🌈'], ['sol', '☀️'],
-    ['tog', '🚂'], ['ugle', '🦉'], ['vand', '💧'], ['zebra', '🦓'], ['æble', '🍎'], ['ø', '🏝️'],
+    ['tog', '🚂'], ['ugle', '🦉'], ['vand', '💧'], ['zebra', '🦓'], ['æble', '🍎'], ['øre', '👂'],
     ['blomst', '🌸'], ['hest', '🐴'], ['ko', '🐮'], ['and', '🦆'], ['gris', '🐷'], ['mund', '👄'],
   ].map(([o, e]) => ({ o, e }));
   const alfabet = 'ABCDEFGHIJKLMNOPRSTUVYZÆØÅ'.split('');

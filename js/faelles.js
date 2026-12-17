@@ -10,16 +10,23 @@ const Spil = {
     const stemmer = speechSynthesis.getVoices();
     this.stemme = stemmer.find(s => s.lang && s.lang.toLowerCase().startsWith('da')) || null;
   },
-  sig(tekst, { gem = true } = {}) {
+  // Læs tekst højt. Ros må ikke blive afbrudt af næste spørgsmål, så det stilles i kø.
+  // Safari på iPad sluger nogle gange en sætning lige efter cancel(), derfor en lille pause.
+  sig(tekst, { gem = true, ros = false } = {}) {
     if (gem) this.sidsteTale = tekst;
     if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
+    const s = speechSynthesis;
     const u = new SpeechSynthesisUtterance(tekst);
     u.lang = 'da-DK';
     if (this.stemme) u.voice = this.stemme;
     u.rate = 0.9;
     u.pitch = 1.1;
-    speechSynthesis.speak(u);
+    this._u = u; // holder fast i den, så browseren ikke smider den væk før den er færdig
+    const igang = s.speaking || s.pending;
+    if (this.rosIgang && igang && !ros) { s.speak(u); this.rosIgang = false; return; }
+    this.rosIgang = ros;
+    if (igang) { s.cancel(); setTimeout(() => s.speak(u), 80); }
+    else s.speak(u);
   },
   gentag() { if (this.sidsteTale) this.sig(this.sidsteTale); },
 
@@ -74,7 +81,7 @@ const Spil = {
   },
   rigtigt(tekst) {
     this.lyd('rigtig');
-    this.sig(tekst || this.tilfaeldig(this.ros), { gem: false });
+    this.sig(tekst || this.tilfaeldig(this.ros), { gem: false, ros: true });
     this.giveStjerne();
     this.konfetti();
   },

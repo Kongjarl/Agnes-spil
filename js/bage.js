@@ -85,15 +85,16 @@
   function ovn(o) {
     Spil.ryd();
     const tal = Spil.el('div', { class: 'ovn-tal' }, '5');
-    Spil.scene.append(Spil.el('div', { class: 'ovn' }, Spil.el('div', {}, '🔥'), tal));
-    Spil.sig('Vi tæller ned sammen');
+    const vindue = Spil.el('div', { class: 'ovn-vindue' }, Spil.el('span', {}, '🥣'));
+    Spil.scene.append(Spil.el('div', { class: 'ovn' }, Spil.el('div', { class: 'ovn-knapper' }, '🔘 🔘 🔘'), vindue, tal));
+    Spil.sig('Ind i ovnen! Vi tæller ned sammen');
     for (let i = 5; i >= 0; i--) {
       Spil.senere(() => {
-        if (i > 0) { tal.textContent = i; Spil.sig(talOrd[i], { gem: false }); }
-        else { tal.textContent = o.ikon; Spil.sig('Ding! Den er færdig. Nu skal vi pynte', { gem: false }); }
-      }, 1800 + (5 - i) * 1300);
+        if (i > 0) { tal.textContent = i; Spil.lyd('pop'); Spil.sig(talOrd[i], { gem: false }); vindue.style.setProperty('--h', (6 - i) / 6); }
+        else { tal.textContent = '🔔'; vindue.firstChild.textContent = o.ikon; Spil.lyd('start'); Spil.sig('Ding! Den er færdig. Nu skal vi pynte', { gem: false }); }
+      }, 1600 + (5 - i) * 1000);
     }
-    Spil.senere(() => pynt(o), 1800 + 6 * 1300 + 1500);
+    Spil.senere(() => pynt(o), 1600 + 6 * 1000 + 1800);
   }
 
   // Trin 4: pynt. Vælg pynt, tryk på kagen.
