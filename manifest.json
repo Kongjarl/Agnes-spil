@@ -1,0 +1,10 @@
+{
+  "name": "Agnes' spil",
+  "short_name": "Agnes' spil",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#ffd9ec",
+  "theme_color": "#ffd9ec",
+  "lang": "da",
+  "icons": [{ "src": "ikon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agnes' spil">
+<meta name="theme-color" content="#ffd6ec">
+<title>Agnes' spil</title>
+<meta name="claude:search" content="Et dansk børnespil med store billedknapper og oplæst tale. Man kan lege make-up og hår, gemmeleg, bage, tælle og regne, finde bogstaver, gætte, trylle, lege med dyr, tegne og høre historier. Lyst og farverigt, lavet til børn der ikke kan læse endnu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="hjem" class="rund" aria-label="Hjem">🏠</button>
+  <button id="gentag" class="rund" aria-label="Sig det igen">🔊</button>
+  <div id="titel">Agnes' spil</div>
+  <div id="stjerner" aria-label="Stjerner">⭐ <span id="antal">0</span></div>
+</header>
+<main id="scene"></main>
+<div id="velkomst">
+  <div class="enhjoerning">🦄</div>
+  <h1>Hej Agnes!</h1>
+  <button id="startknap" aria-label="Start">▶</button>
+</div>
+<div id="bobler" aria-hidden="true"><span>☁️</span><span>☁️</span><span>🫧</span><span>🫧</span><span>✨</span></div>
+<div id="konfetti"></div>
+<div id="fejl" role="alert">😕 Ups, noget gik galt. Tryk på 🏠 for at starte igen.<small></small></div>
+<script>
+  // Vis fejl på skærmen, så de kan rapporteres.
+  window.addEventListener('error', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = (e.message || 'ukendt fejl') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''); f.classList.add('vis'); });
+  window.addEventListener('unhandledrejection', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = String(e.reason); f.classList.add('vis'); });
+</script>
+<script src="js/faelles.js"></script>
+<script src="js/makeup.js"></script>
+<script src="js/matematik.js"></script>
+<script src="js/dansk.js"></script>
+<script src="js/tegne.js"></script>
+<script src="js/gemmeleg.js"></script>
+<script src="js/bage.js"></script>
+<script src="js/gaetteri.js"></script>
+<script src="js/magi.js"></script>
+<script src="js/dyr.js"></script>
+<script src="js/historier.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
