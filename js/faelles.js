@@ -101,14 +101,51 @@ const Spil = {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   },
+  // ---------- Niveauer ----------
+  // Hvert spil/del har sit eget niveau. Tre rigtige i træk = et niveau op. Man går aldrig ned.
+  niveauNoegle: null, niveauMax: 5, stime: 0, _stimeNoegle: null,
+  brugNiveau(noegle, max = 5) {
+    this.niveauNoegle = noegle; this.niveauMax = max;
+    if (this._stimeNoegle !== noegle) { this.stime = 0; this._stimeNoegle = noegle; }
+    this.visNiveau();
+    return this.niveau();
+  },
+  niveau(n = this.niveauNoegle) { return n ? Math.min(this.hent('niveau-' + n, 1), n === this.niveauNoegle ? this.niveauMax : 99) : 1; },
+  visNiveau(hop = false) {
+    const el = document.getElementById('niveau');
+    if (!el) return;
+    if (!this.niveauNoegle) { el.classList.remove('vis'); return; }
+    const n = this.niveau();
+    el.textContent = '🏅 ' + n;
+    el.setAttribute('aria-label', 'Niveau ' + n);
+    el.classList.add('vis');
+    if (hop) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
+  },
+  // Kaldes ved rigtigt svar. Returnerer ekstra tekst, hvis man stiger et niveau.
+  tjekNiveau() {
+    if (!this.niveauNoegle) return '';
+    this.stime++;
+    const n = this.niveau();
+    if (this.stime >= 3 && n < this.niveauMax) {
+      this.stime = 0;
+      this.gem('niveau-' + this.niveauNoegle, n + 1);
+      this.visNiveau(true);
+      setTimeout(() => this.lyd('start'), 500);
+      this.konfetti(['🏅', '⭐', '🎉', '🌟']);
+      return ' Nyt niveau! Nu bliver det lidt sværere.';
+    }
+    return '';
+  },
   rigtigt(tekst) {
     this.lyd('rigtig');
-    this.sig(tekst || this.tilfaeldig(this.ros), { gem: false, ros: true });
+    tekst = (tekst || this.tilfaeldig(this.ros)) + this.tjekNiveau();
+    this.sig(tekst, { gem: false, ros: true });
     this.giveStjerne();
     this.konfetti();
   },
-  ryst(el) { this.lyd('forkert'); el.classList.remove('ryst'); void el.offsetWidth; el.classList.add('ryst'); },
+  ryst(el) { this.stime = 0; this.lyd('forkert'); el.classList.remove('ryst'); void el.offsetWidth; el.classList.add('ryst'); },
   forkert(el) {
+    this.stime = 0;
     this.lyd('forkert');
     this.sig(this.tilfaeldig(this.proevIgen), { gem: false });
     if (el) { el.classList.remove('ryst'); void el.offsetWidth; el.classList.add('ryst'); }
@@ -132,6 +169,7 @@ const Spil = {
   senere(fn, ms) { this.timere.push(setTimeout(fn, ms)); },
   ryd() {
     this.timere.forEach(clearTimeout); this.timere = [];
+    this.niveauNoegle = null; this.visNiveau();
     if (this.stopFn) { this.stopFn(); this.stopFn = null; }
     this.scene.innerHTML = '';
     this.scene.scrollTop = 0;
@@ -181,7 +219,7 @@ const Spil = {
   },
 };
 
-const talOrd = ['nul', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni', 'ti'];
+const talOrd = ['nul', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni', 'ti', 'elleve', 'tolv', 'tretten', 'fjorten', 'femten', 'seksten', 'sytten', 'atten', 'nitten', 'tyve'];
 
 if ('speechSynthesis' in window) {
   Spil.findStemme();

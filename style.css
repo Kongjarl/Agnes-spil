@@ -393,3 +393,64 @@ main#scene > .tegne { flex: 1; margin: 0; }
   .portraet svg { width: min(460px, 40vw, 60vh); }
 }
 @media (orientation: landscape) and (max-width: 700px) { .makeup { flex-wrap: wrap; } }
+
+/* Niveau-mærke */
+#niveau { display: none; font-size: 22px; font-weight: 700; background: #fff3c4; color: #8a5a00; padding: 6px 14px; border-radius: 30px; }
+#niveau.vis { display: block; }
+
+/* Matematik v2 */
+.ting .gruppe.femmer { display: grid; grid-template-columns: repeat(5, auto); width: auto; justify-content: center; gap: 0.12em 0.18em; background: #fff6; border-radius: 22px; padding: 10px; }
+.ting.raekke { flex-wrap: nowrap; align-items: center; }
+.ting .t.streg { opacity: .25; filter: grayscale(1); transform: scale(.85); transition: all .5s; position: relative; }
+.talkort { font-size: 1.3em; font-weight: 700; color: #b0368a; background: #fff; border-radius: 22px; padding: 0 .35em; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.tallinje { display: flex; justify-content: center; gap: calc(1.6 * var(--u)); flex-wrap: wrap; }
+.tallinje span { min-width: clamp(70px, calc(12 * var(--u)), 130px); height: clamp(80px, calc(13 * var(--u)), 140px); border-radius: 22px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, calc(7.5 * var(--u)), 80px); font-weight: 700; color: #4a3660; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.tallinje span.hul { background: #fff3c4; color: #c08a00; outline: 4px dashed #e0b040; }
+.tallinje span.fundet { background: #b8f0c0; color: #2a7a3a; outline: none; animation: hop .5s; }
+.flest-raekke { display: flex; justify-content: center; gap: calc(3 * var(--u)); flex-wrap: wrap; }
+.flest-gruppe { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 18px; min-width: min(40vw, 420px); min-height: 200px; align-content: center; justify-content: center;
+  background: #fff; border-radius: 28px; box-shadow: 0 7px 0 #c9a8dc; font-size: clamp(40px, calc(6.5 * var(--u)), 70px); }
+.flest-gruppe.rigtig { background: #b8f0c0; }
+@media (max-width: 600px) { .flest-gruppe { min-width: 42vw; font-size: 30px; padding: 8px; } }
+/* Dansk v2 */
+.ord-felt.uden-hjaelp span:not(.sat) { color: transparent; }
+.billede.lyt { background: none; display: block; margin: 0 auto; animation: puls 1.6s ease-in-out infinite; }
+
+/* ---------- Dybere spil ---------- */
+.huske.par4 { grid-template-columns: repeat(4, 1fr); max-width: min(100%, calc((100vh - 170px) * 2)); }
+.huske.par8 { grid-template-columns: repeat(4, 1fr); width: min(100%, calc((100vh - 170px) * .9)); }
+.huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((100vh - 170px) * 1.2)); }
+@media (orientation: landscape) {
+  .huske.par8 { grid-template-columns: repeat(8, 1fr); width: min(100%, calc((100vh - 170px) * 4)); }
+  .huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((100vh - 170px) * 1.2)); }
+}
+.huske.par8 .kort .for, .huske.par10 .kort .for { font-size: clamp(32px, calc(7 * var(--u)), 72px); }
+.huske.par8 .kort, .huske.par10 .kort { height: auto; border-radius: 16px; }
+.gaet-svar:has(> :nth-child(4)) .stor-knap, .dyr-svar:has(> :nth-child(4)) .stor-knap {
+  min-width: clamp(84px, calc(11.5 * var(--u)), 150px); height: clamp(84px, calc(11.5 * var(--u)), 150px); font-size: clamp(54px, calc(8.5 * var(--u)), 96px);
+}
+.stor-skaal.tryllehat { font-size: clamp(110px, calc(20 * var(--u)), 200px); margin: 6px auto; }
+.maal-farve { width: clamp(90px, calc(14 * var(--u)), 150px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 8px; background: var(--f); border: 6px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; font-size: clamp(36px, calc(6 * var(--u)), 60px); }
+.bestilling { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 22px; padding: 8px 18px; margin: 0 auto 8px; box-shadow: 0 4px 0 rgba(0,0,0,.08); font-size: clamp(30px, calc(5 * var(--u)), 52px); font-weight: 700; }
+.bestilling .best { display: flex; align-items: center; gap: 6px; }
+.bestilling .best.ok { background: #b8f0c0; border-radius: 14px; padding: 0 8px; }
+.opskrift .raekke .tal { font-weight: 700; color: #7a3fd1; margin-right: 6px; }
+.bund .pynt { pointer-events: auto; }
+.opskrift .raekke { cursor: pointer; }
+.opskrift .raekke .tal, .opskrift .raekke .ikon { filter: none; opacity: 1; }
+.opskrift .raekke.skjult { align-items: center; }
+.opskrift .raekke.skjult .ikon { margin-right: 10px; }
+.opskrift .raekke.skjult .slot { font-size: .6em; }
+.opskrift .raekke.skjult .slot:not(.i) { visibility: hidden; }
+.spejl-side { position: relative; }
+.kopi-boks { display: none; position: absolute; top: 0; left: 0; z-index: 5; flex-direction: column; align-items: center; background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 6px 18px rgba(176,54,138,.35); border: 4px solid #ff6fa8; }
+.kopi-boks.vis { display: flex; }
+.kopi-boks.klaret { border-color: #4fcf6f; background: #e8ffe8; }
+.kopi-boks .kopi-maal { width: clamp(80px, calc(13 * var(--u)), 130px); height: calc(clamp(80px, calc(13 * var(--u)), 130px) * 1.15); padding: 2px; background: #fff; border-radius: 12px; }
+.kopi-boks .kopi-maal svg { width: 100%; height: 100%; display: block; }
+.kopi-maerke { font-size: clamp(22px, calc(3.5 * var(--u)), 34px); line-height: 1; }
+.bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px); }
+.bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px); }
+.pynt-valg { flex-wrap: nowrap; }
+.pynt-valg .stor-knap { min-width: 0; width: clamp(64px, calc(12 * var(--u)), 120px); height: clamp(64px, calc(12 * var(--u)), 120px); font-size: clamp(36px, calc(7 * var(--u)), 70px); padding: 0; }
+.gaet-svar:has(> :nth-child(5)), .dyr-svar:has(> :nth-child(5)) { flex-wrap: nowrap; max-width: none; }

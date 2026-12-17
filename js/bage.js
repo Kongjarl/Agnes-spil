@@ -27,15 +27,22 @@
   // Trin 1: put det rigtige antal af hver ingrediens i skålen.
   function ingredienser(o) {
     Spil.ryd();
-    const valgte = Spil.bland(o.ingredienser).slice(0, 3).map(([e, navn, fl, et, kort]) => ({ e, navn, fl, et, kort, skal: 1 + Math.floor(Math.random() * 3), har: 0 }));
+    // Niveau 1: billeder af det hele. Niveau 2: tal + billede (op til 4). Niveau 3: fire ting, op til 5, og man læser selv opskriften.
+    const n = Spil.niveau('bage');
+    const maks = [3, 4, 5][n - 1];
+    const valgte = Spil.bland(o.ingredienser).slice(0, n >= 3 ? 4 : 3).map(([e, navn, fl, et, kort]) => ({ e, navn, fl, et, kort, skal: 1 + Math.floor(Math.random() * maks), har: 0 }));
     const fjol = Spil.tilfaeldig(fjolleTing);
-    const sp = 'Opskriften siger: ' + valgte.map(v => `${antalOrd(v.skal, v.et)} ${v.skal > 1 ? v.fl : v.navn}`).join(', ') + '. Tryk på tingene på hylden';
+    const laesOp = v => `${antalOrd(v.skal, v.et)} ${v.skal > 1 ? v.fl : v.navn}`;
+    const sp = n >= 3
+      ? 'Kig på opskriften og læg det rigtige i skålen. Tryk på en linje, hvis du vil høre den'
+      : 'Opskriften siger: ' + valgte.map(laesOp).join(', ') + '. Tryk på tingene på hylden';
     Spil.sig(sp);
 
     const opskrift = Spil.el('div', { class: 'opskrift' });
     const raekker = valgte.map(v => {
-      const r = Spil.el('div', { class: 'raekke' });
-      for (let i = 0; i < v.skal; i++) r.append(Spil.el('span', {}, v.e));
+      const r = Spil.el('div', { class: 'raekke' + (n >= 2 ? ' skjult' : ''), onclick: () => Spil.sig(laesOp(v), { gem: false }) });
+      if (n >= 2) r.append(Spil.el('span', { class: 'tal' }, String(v.skal)), Spil.el('span', { class: 'ikon' }, v.e));
+      for (let i = 0; i < v.skal; i++) r.append(Spil.el('span', { class: 'slot' }, v.e));
       opskrift.append(r);
       return r;
     });
@@ -50,7 +57,7 @@
         if (v.har >= v.skal) { Spil.sig(`Vi har nok ${v.kort}`, { gem: false }); return; }
         v.har++;
         Spil.lyd('pop');
-        raekker[valgte.indexOf(v)].children[v.har - 1].classList.add('i');
+        raekker[valgte.indexOf(v)].querySelectorAll('.slot')[v.har - 1].classList.add('i');
         skaal.firstChild.append(Spil.el('span', {}, e));
         skaal.classList.remove('hop'); void skaal.offsetWidth; skaal.classList.add('hop');
         if (valgte.every(x => x.har >= x.skal)) {
@@ -100,19 +107,36 @@
   // Trin 4: pynt. Vælg pynt, tryk på kagen.
   function pynt(o) {
     Spil.ryd();
-    Spil.sig('Vælg pynt og tryk på ' + (o.id === 'pizza' ? 'pizzaen' : o.id === 'muffins' ? 'muffinen' : 'kagen'));
-    let valgt = o.pynt[0];
+    const n = Spil.brugNiveau('bage', 3);
+    const hvad = o.id === 'pizza' ? 'pizzaen' : o.id === 'muffins' ? 'muffinen' : 'kagen';
+    // Fra niveau 2 bestiller en kunde en bestemt pynt.
+    const bestilt = n < 2 ? [] : Spil.bland(o.pynt).slice(0, n - 1).map(p => ({ p, skal: 2 + Math.floor(Math.random() * (n >= 3 ? 4 : 3)) }));
+    const bestTekst = bestilt.map(b => `${talOrd[b.skal]} ${b.p[1]}`).join(' og ');
+    Spil.sig(bestilt.length ? `Kunden vil gerne have ${bestTekst} på ${hvad}. Vælg pynt og tryk på ${hvad}` : 'Vælg pynt og tryk på ' + hvad);
+    let valgt = bestilt.length ? bestilt[0].p : o.pynt[0];
     const antal = {};
+    const bestilling = bestilt.length ? Spil.el('div', { class: 'bestilling', onclick: () => Spil.sig(`Kunden vil gerne have ${bestTekst}`, { gem: false }) }, '👧💬') : null;
+    const bestEl = bestilt.map(b => { const e = Spil.el('span', { class: 'best' }, String(b.skal), b.p[0]); bestilling.append(e); return e; });
+    const opdater = () => bestilt.forEach((b, i) => bestEl[i].classList.toggle('ok', (antal[b.p[1]] || 0) === b.skal));
     const bund = Spil.el('div', { class: 'bund ' + o.bund });
     bund.addEventListener('pointerdown', e => {
+      // Tryk på en pynt for at tage den af igen.
+      if (e.target.classList.contains('pynt')) {
+        const navn = e.target.dataset.navn;
+        e.target.remove();
+        antal[navn]--;
+        Spil.lyd('pop'); opdater();
+        Spil.sig(`${talOrd[antal[navn]] || antal[navn]} ${navn}`, { gem: false });
+        return;
+      }
       const r = bund.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
-      bund.append(Spil.el('span', { class: 'pynt', style: `left:${x}%;top:${y}%` }, valgt[0]));
+      bund.append(Spil.el('span', { class: 'pynt', 'data-navn': valgt[1], style: `left:${x}%;top:${y}%` }, valgt[0]));
       antal[valgt[1]] = (antal[valgt[1]] || 0) + 1;
-      Spil.lyd('pop');
+      Spil.lyd('pop'); opdater();
       Spil.sig(`${talOrd[antal[valgt[1]]] || antal[valgt[1]]} ${valgt[1]}`, { gem: false });
     });
-    const valg = Spil.el('div', { class: 'valg' });
+    const valg = Spil.el('div', { class: 'valg pynt-valg' });
     for (const p of o.pynt) {
       const k = Spil.el('button', { class: 'stor-knap' + (p === valgt ? ' rigtig' : '') }, p[0]);
       k.addEventListener('click', () => {
@@ -125,11 +149,19 @@
     }
     const faerdig = Spil.el('button', { class: 'stor-knap' }, '✅');
     faerdig.addEventListener('click', () => {
+      const mangler = bestilt.find(b => (antal[b.p[1]] || 0) !== b.skal);
+      if (mangler) {
+        const har = antal[mangler.p[1]] || 0;
+        Spil.ryst(faerdig);
+        Spil.sig(`Kunden ville have ${talOrd[mangler.skal]} ${mangler.p[1]}. Der er ${talOrd[har] || har}. ` + (har > mangler.skal ? 'Tryk på en for at tage den af' : 'Læg lidt flere på'), { gem: false });
+        return;
+      }
+      if (bestilt.length) Spil.sig('Kunden er glad!', { gem: false });
       Spil.rigtigt(Spil.tilfaeldig(['Mmm, det ser lækkert ud!', 'Du er en rigtig bager!', 'Nam nam!']));
       Spil.senere(vaelg, 3500);
     });
     valg.append(faerdig);
-    Spil.scene.append(bund, valg);
+    Spil.scene.append(...(bestilling ? [bestilling] : []), bund, valg);
   }
 
   Spil.spil.bage = { start: vaelg };

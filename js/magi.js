@@ -68,9 +68,11 @@
   function tryllehat() {
     Spil.ryd();
     const dyr = Spil.tilfaeldig([['🐰', 'kaniner', 'kanin'], ['🕊️', 'duer', 'due'], ['🐥', 'kyllinger', 'kylling']]);
-    const antal = 3 + Math.floor(Math.random() * 5);
+    const n = Spil.brugNiveau('magi-hat', 3);
+    const [fra, til] = [[3, 7], [5, 10], [8, 14]][n - 1];
+    const antal = fra + Math.floor(Math.random() * (til - fra + 1));
     const scene = Spil.el('div', { class: 'ting' });
-    const hat = Spil.el('button', { class: 'stor-skaal', style: 'font-size:160px;margin:10px auto' }, '🎩');
+    const hat = Spil.el('button', { class: 'stor-skaal tryllehat' }, '🎩');
     const sp = Spil.el('div', { class: 'spoergsmaal' }, '🪄 ➜ 🎩');
     const svarPlads = Spil.el('div');
     Spil.sig('Tryk på hatten og tryl!');
@@ -80,8 +82,8 @@
       tryllet = true;
       Spil.sig('Simsalabim!', { gem: false });
       Spil.lyd('magi');
-      for (let i = 0; i < antal; i++) Spil.senere(() => { scene.append(Spil.el('span', { class: 't hop' }, dyr[0])); Spil.lyd('pop'); }, 900 + i * 700);
-      Spil.senere(spoerg1, 900 + antal * 700 + 300);
+      for (let i = 0; i < antal; i++) Spil.senere(() => { scene.append(Spil.el('span', { class: 't hop' }, dyr[0])); Spil.lyd('pop'); }, 900 + i * 450);
+      Spil.senere(spoerg1, 900 + antal * 450 + 300);
     });
 
     function spoerg1() {
@@ -106,16 +108,59 @@
     }
     function svar(rigtig, ok) {
       const s = new Set([rigtig]);
-      while (s.size < 3) { const t = rigtig + Math.floor(Math.random() * 5) - 2; if (t >= 0 && t <= 10) s.add(t); }
+      while (s.size < 3) { const t = rigtig + Math.floor(Math.random() * 5) - 2; if (t >= 0 && t <= 20) s.add(t); }
       return Spil.svarKnapper(Spil.bland([...s]).map(t => ({ vis: String(t), id: t })), rigtig, ok);
     }
     Spil.scene.append(sp, hat, scene, svarPlads);
+  }
+
+  // Tryllemester: lav en bestemt farve.
+  function tryllemester() {
+    Spil.ryd();
+    const n = Spil.brugNiveau('magi-mester', 2);
+    const muligeMaal = Object.entries(blandinger).filter(([k]) => n >= 2 || !k.includes('hvid'));
+    const [noegle, [maalNavn, maalFarve]] = Spil.tilfaeldig(muligeMaal);
+    let valgt = [];
+    Spil.sig(`Kan du trylle ${maalNavn}? Vælg to flasker`);
+    const maal = Spil.el('div', { class: 'maal-farve', style: `--f:${maalFarve}` }, '🎯');
+    const gryde = Spil.el('div', { class: 'gryde' }, Spil.el('div', { class: 'drik' }), Spil.el('div', { class: 'pot' }), Spil.el('div', { class: 'ild' }, '🔥🔥🔥'));
+    const resultat = Spil.el('div', { class: 'spoergsmaal' }, '? + ? = ' + maalNavn);
+    const flasker = Spil.el('div', { class: 'valg' });
+    for (const [navn, farve] of Object.entries(grund)) {
+      const k = Spil.el('button', { class: 'flaske', style: `--f:${farve}`, 'aria-label': navn }, '🧪');
+      k.addEventListener('click', () => {
+        if (valgt.length >= 2) return;
+        valgt.push(navn);
+        Spil.lyd('pop');
+        Spil.sig(navn, { gem: false });
+        gryde.firstChild.style.background = farve;
+        if (valgt.length < 2) return;
+        const [nyNavn, nyFarve] = bland(valgt[0], valgt[1]);
+        Spil.senere(() => {
+          gryde.firstChild.style.background = nyFarve;
+          resultat.textContent = `${valgt[0]} + ${valgt[1]} = ${nyNavn}`;
+          if (nyNavn === maalNavn) {
+            Spil.lyd('magi');
+            Spil.rigtigt(`Simsalabim! ${valgt[0]} og ${valgt[1]} bliver til ${maalNavn}! Du er en rigtig tryllemester!`);
+            Spil.senere(tryllemester, 3800);
+          } else {
+            Spil.stime = 0;
+            Spil.lyd('forkert');
+            Spil.sig(`Hov, det blev ${nyNavn}. Vi skulle lave ${maalNavn}. Prøv igen`, { gem: false });
+            Spil.senere(() => { valgt = []; gryde.firstChild.style.background = ''; resultat.textContent = '? + ? = ' + maalNavn; }, 2600);
+          }
+        }, 700);
+      });
+      flasker.append(k);
+    }
+    Spil.scene.append(maal, gryde, resultat, flasker);
   }
 
   Spil.spil.magi = {
     start() {
       Spil.undermenu('Hvad vil du trylle med?', [
         { ikon: '🧪', navn: 'Trylledrik', start: trylledrik },
+        { ikon: '🎯', navn: 'Tryllemester', start: tryllemester },
         { ikon: '🎩', navn: 'Tryllehat', start: tryllehat },
       ]);
     },

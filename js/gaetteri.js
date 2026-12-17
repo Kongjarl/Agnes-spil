@@ -19,11 +19,24 @@
     ['🦉', 'en ugle', ['Jeg er en fugl.', 'Jeg er vågen om natten.', 'Jeg siger uhu.']],
     ['🐝', 'en bi', ['Jeg er lille og kan flyve.', 'Jeg er gul og sort.', 'Jeg laver honning.']],
     ['🎅', 'julemanden', ['Jeg har langt hvidt skæg.', 'Jeg har rødt tøj på.', 'Jeg kommer med gaver til jul.']],
+    ['🐧', 'en pingvin', ['Jeg er en fugl, men jeg kan ikke flyve.', 'Jeg bor, hvor der er koldt.', 'Jeg er sort og hvid og vralter.']],
+    ['🦷', 'en tand', ['Jeg sidder i munden.', 'Man skal børste mig.', 'Når jeg falder ud, kommer tandfeen.']],
+    ['🌧️', 'regn', ['Jeg kommer fra skyerne.', 'Jeg gør jorden våd.', 'Man tager gummistøvler på, når jeg kommer.']],
+    ['🚂', 'et tog', ['Jeg er meget lang.', 'Jeg kører på skinner.', 'Jeg siger tut tut.']],
+    ['🍎', 'et æble', ['Jeg vokser på et træ.', 'Jeg kan være rød eller grøn.', 'Jeg er en frugt, som knaser.']],
+    ['🦋', 'en sommerfugl', ['Først var jeg en larve.', 'Jeg har smukke vinger.', 'Jeg flyver fra blomst til blomst.']],
+    ['🐢', 'en skildpadde', ['Jeg går meget langsomt.', 'Jeg kan gemme hovedet.', 'Jeg har et hus på ryggen.']],
+    ['⚽', 'en fodbold', ['Jeg er rund.', 'Man sparker til mig.', 'Man skal få mig i mål.']],
+    ['🕷️', 'en edderkop', ['Jeg har otte ben.', 'Jeg fanger fluer.', 'Jeg laver spind.']],
+    ['🦕', 'en dinosaur', ['Jeg levede for meget, meget længe siden.', 'Man kan se mine knogler på museum.', 'Jeg var kæmpestor og havde en lang hals.']],
+    ['🧲', 'en magnet', ['Jeg kan hænge på køleskabet.', 'Jeg kan trække ting af metal hen til mig.', 'Jeg er ofte rød og formet som en hestesko.']],
+    ['🎈', 'en ballon', ['Man puster luft i mig.', 'Jeg er med til fødselsdage.', 'Hvis man slipper mig, flyver jeg op.']],
   ].map(([e, navn, hints]) => ({ e, navn, hints }));
   let roekkefoelge = [], nr = 0;
 
   function runde() {
     Spil.ryd();
+    const n = Spil.brugNiveau('gaet', 3);
     if (nr % gaader.length === 0) roekkefoelge = Spil.bland(gaader);
     const g = roekkefoelge[nr % gaader.length];
     nr++;
@@ -40,7 +53,7 @@
       else Spil.sig('Det var det sidste hint. ' + g.hints.join(' '));
     });
 
-    const andre = Spil.bland(gaader.filter(x => x !== g)).slice(0, 2);
+    const andre = Spil.bland(gaader.filter(x => x !== g)).slice(0, n + 1);
     const muligheder = Spil.bland([g, ...andre]).map(x => ({ vis: x.e, id: x.e, x }));
     const svar = Spil.svarKnapper(muligheder, g.e,
       () => { Spil.rigtigt(`Ja! Jeg er ${g.navn}!`); Spil.senere(runde, 3000); },
