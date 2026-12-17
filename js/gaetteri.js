@@ -34,7 +34,7 @@
     const prikker = Spil.el('div', { class: 'hint-prikker' });
     const visPrikker = () => { prikker.textContent = g.hints.map((_, i) => (i <= hint ? '💡' : '⚪')).join(' '); };
     visPrikker();
-    const mereKnap = Spil.el('button', { class: 'stor-knap', 'aria-label': 'Et hint mere' }, '💡➕');
+    const mereKnap = Spil.el('button', { class: 'stor-knap hint-knap', 'aria-label': 'Et hint mere' }, '💡', Spil.el('small', {}, 'Et hint mere'));
     mereKnap.addEventListener('click', () => {
       if (hint < g.hints.length - 1) { hint++; visPrikker(); sigHint(); }
       else Spil.sig('Det var det sidste hint. ' + g.hints.join(' '));
@@ -45,8 +45,7 @@
     const svar = Spil.svarKnapper(muligheder, g.e,
       () => { Spil.rigtigt(`Ja! Jeg er ${g.navn}!`); Spil.senere(runde, 3000); },
       m => Spil.sig(`Nej, jeg er ikke ${m.x.navn}. Prøv igen`, { gem: false }));
-    svar.style.marginTop = '30px';
-    svar.querySelectorAll('.stor-knap').forEach(k => { k.style.height = '140px'; k.style.minWidth = '140px'; k.style.fontSize = '84px'; });
+    svar.classList.add('gaet-svar');
 
     Spil.scene.append(Spil.el('div', { class: 'billede' }, '🤔'), prikker, Spil.el('div', { class: 'valg' }, mereKnap), svar);
   }

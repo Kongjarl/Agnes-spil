@@ -63,7 +63,8 @@
     Spil.sig(sp);
     const taeller = { n: 0 };
     const t = Spil.el('div', { class: 'ting' }, taelbarGruppe(antal, ting1.e, taeller));
-    t.firstChild.style.maxWidth = '640px';
+    t.firstChild.style.width = 'auto';
+    t.firstChild.style.maxWidth = 'min(900px, 92vw)';
     t.firstChild.style.background = 'none';
     Spil.scene.append(Spil.el('div', { class: 'spoergsmaal' }, sp), t, svarKnapper(antal, taelle));
   }
