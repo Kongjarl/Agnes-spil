@@ -5,10 +5,31 @@ const Spil = {
   stemme: null,
 
   // ---------- Tale ----------
+  // Find de danske stemmer på enheden, bedste først.
+  // Forbedrede/premium stemmer (som skal hentes i iPad-indstillingerne) lyder meget mere naturligt.
+  danskeStemmer() {
+    if (!('speechSynthesis' in window)) return [];
+    const point = v => {
+      const n = (v.name + ' ' + v.voiceURI).toLowerCase();
+      let p = 0;
+      if (/premium/.test(n)) p += 100;
+      if (/enhanced|forbedret|neural|natural|online/.test(n)) p += 80;
+      if (/google/.test(n)) p += 40;
+      if (/sara|christel|naja|magnus|jeppe/.test(n)) p += 20;
+      // Apples sjove stemmer (Rocko, Bedstemor osv.) lyder kunstige.
+      if (/eddy|flo|grandma|grandpa|bedste|reed|rocko|sandy|shelley|bubbles|bells|bad news|good news|jester|organ|trinoids|whisper|zarvox|albert|fred|junior|ralph|kathy|superstar|wobble|cellos|boing/.test(n)) p -= 200;
+      if (v.localService) p += 5;
+      return p;
+    };
+    return speechSynthesis.getVoices()
+      .filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('da'))
+      .sort((a, b) => point(b) - point(a));
+  },
   findStemme() {
-    if (!('speechSynthesis' in window)) return;
-    const stemmer = speechSynthesis.getVoices();
-    this.stemme = stemmer.find(s => s.lang && s.lang.toLowerCase().startsWith('da')) || null;
+    const stemmer = this.danskeStemmer();
+    const valgt = this.hent('stemme', null);
+    this.stemme = stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
+    this.tempo = this.hent('tempo', 0.95);
   },
   // Læs tekst højt. Ros må ikke blive afbrudt af næste spørgsmål, så det stilles i kø.
   // Safari på iPad sluger nogle gange en sætning lige efter cancel(), derfor en lille pause.
@@ -19,8 +40,8 @@ const Spil = {
     const u = new SpeechSynthesisUtterance(tekst);
     u.lang = 'da-DK';
     if (this.stemme) u.voice = this.stemme;
-    u.rate = 0.9;
-    u.pitch = 1.1;
+    u.rate = this.tempo || 0.95;
+    u.pitch = 1;
     this._u = u; // holder fast i den, så browseren ikke smider den væk før den er færdig
     const igang = s.speaking || s.pending;
     if (this.rosIgang && igang && !ros) { s.speak(u); this.rosIgang = false; return; }
