@@ -37,8 +37,12 @@ const Spil = {
     if (gem) this.sidsteTale = tekst;
     if (!('speechSynthesis' in window)) return;
     const s = speechSynthesis;
+    // iPad/Safari giver ofte en tom stemmeliste ved start og siger ikke altid til, når den er klar.
+    // Derfor finder vi stemmen igen, hvis vi ikke har en, eller hvis listen er skiftet ud.
+    const liste = s.getVoices();
+    if (!this.stemme || (liste.length && !liste.includes(this.stemme))) this.findStemme();
     const u = new SpeechSynthesisUtterance(tekst);
-    u.lang = 'da-DK';
+    u.lang = this.stemme ? this.stemme.lang : 'da-DK';
     if (this.stemme) u.voice = this.stemme;
     u.rate = this.tempo || 0.95;
     u.pitch = 1;
@@ -224,4 +228,7 @@ const talOrd = ['nul', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 
 if ('speechSynthesis' in window) {
   Spil.findStemme();
   speechSynthesis.onvoiceschanged = () => Spil.findStemme();
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => Spil.findStemme());
+  // Safari kan være langsom til at hente stemmerne: prøv igen et par gange.
+  [250, 1000, 2500, 5000].forEach(ms => setTimeout(() => { if (!Spil.stemme) Spil.findStemme(); }, ms));
 }
