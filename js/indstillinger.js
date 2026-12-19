@@ -3,12 +3,30 @@
   const panel = Spil.el('div', { id: 'indstillinger', role: 'dialog', 'aria-label': 'Indstillinger' });
   document.body.append(panel);
 
+  const god = v => /premium|enhanced|forbedret|neural|natural|siri/i.test(v.name + ' ' + v.voiceURI);
+  // Lille prik på ⚙️, hvis der kun er robot-stemmen.
+  function tjekPrik() {
+    const k = document.getElementById('indstil');
+    const stemmer = Spil.danskeStemmer();
+    k.classList.toggle('prik', stemmer.length > 0 && !stemmer.some(god));
+  }
+  setTimeout(tjekPrik, 1500); setTimeout(tjekPrik, 5000);
+  if ('speechSynthesis' in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', tjekPrik);
+
   function vis() {
     Spil.findStemme();
     const stemmer = Spil.danskeStemmer();
     panel.innerHTML = '';
     const boks = Spil.el('div', { class: 'ind-boks' });
     boks.append(Spil.el('h2', {}, '⚙️ For voksne: stemme'));
+    const ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || [])[1];
+    if (Spil.stemme) boks.append(Spil.el('p', { class: 'ind-nu' }, 'Bruger nu: ' + Spil.stemme.name + (ios ? ` (iOS ${ios})` : '')));
+    if (!stemmer.some(god)) {
+      boks.append(Spil.el('p', { class: 'ind-advarsel' },
+        '⚠️ Der er kun den simple robot-stemme på denne enhed. Hent den gode stemme gratis: ',
+        Spil.el('b', {}, ios && +ios < 13 ? 'Indstillinger → Generelt → Tilgængelighed → Tale → Stemmer → Dansk → Sara (Forbedret)' : 'Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk → Sara (Forbedret)'),
+        '. Genstart derefter Safari og vælg den her.'));
+    }
     if (!stemmer.length) {
       boks.append(Spil.el('p', {}, 'Der er ingen dansk stemme på denne enhed. På iPad: Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk.'));
     } else {

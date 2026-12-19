@@ -92,31 +92,30 @@
 
     const tykkelse = () => (redskab === 'viskelaeder' ? 34 : redskab === 'tyk' ? 26 : 10);
     let sidste = null;
-    const pos = e => { const r = lærred.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    lærred.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      const [x, y] = pos(e);
-      if (redskab === 'spand') { fyld(x, y); Spil.lyd('pop'); return; }
-      if (redskab === 'stempel') {
-        c.font = `${Math.min(w, h) / 7}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(stempel, x, y); Spil.lyd('pop'); return;
-      }
-      lærred.setPointerCapture(e.pointerId);
-      sidste = [x, y];
-      c.fillStyle = redskab === 'viskelaeder' ? '#fff' : farve;
-      c.beginPath(); c.arc(x, y, tykkelse() / 2, 0, Math.PI * 2); c.fill();
+    const tilLokal = (cx, cy) => { const r = lærred.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };
+    Spil.tryk(lærred, {
+      ned(e, cx, cy) {
+        e.preventDefault();
+        const [x, y] = tilLokal(cx, cy);
+        if (redskab === 'spand') { fyld(x, y); Spil.lyd('pop'); return; }
+        if (redskab === 'stempel') {
+          c.font = `${Math.min(w, h) / 7}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(stempel, x, y); Spil.lyd('pop'); return;
+        }
+        sidste = [x, y];
+        c.fillStyle = redskab === 'viskelaeder' ? '#fff' : farve;
+        c.beginPath(); c.arc(x, y, tykkelse() / 2, 0, Math.PI * 2); c.fill();
+      },
+      flyt(e, cx, cy) {
+        if (!sidste) return;
+        const [x, y] = tilLokal(cx, cy);
+        c.strokeStyle = redskab === 'viskelaeder' ? '#fff' : farve;
+        c.lineWidth = tykkelse(); c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(sidste[0], sidste[1]); c.lineTo(x, y); c.stroke();
+        sidste = [x, y];
+      },
+      slip() { sidste = null; },
     });
-    lærred.addEventListener('pointermove', e => {
-      if (!sidste) return;
-      const [x, y] = pos(e);
-      c.strokeStyle = redskab === 'viskelaeder' ? '#fff' : farve;
-      c.lineWidth = tykkelse(); c.lineCap = 'round'; c.lineJoin = 'round';
-      c.beginPath(); c.moveTo(...sidste); c.lineTo(x, y); c.stroke();
-      sidste = [x, y];
-    });
-    const slip = () => { sidste = null; };
-    lærred.addEventListener('pointerup', slip);
-    lærred.addEventListener('pointercancel', slip);
 
     // Værktøjslinjer
     const farveLinje = Spil.el('div', { class: 'bjaelke' });

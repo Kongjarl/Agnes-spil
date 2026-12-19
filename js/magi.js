@@ -89,7 +89,7 @@
     function spoerg1() {
       const tekst = `Hvor mange ${dyr[1]} kom der op af hatten?`;
       Spil.sig(tekst); sp.textContent = tekst;
-      svarPlads.replaceChildren(svar(antal, () => {
+      Spil.erstat(svarPlads, svar(antal, () => {
         Spil.rigtigt(`Ja, ${talOrd[antal]} ${dyr[1]}!`);
         Spil.senere(minus, 2500);
       }));
@@ -98,10 +98,10 @@
       const vaek = 1 + Math.floor(Math.random() * (antal - 1));
       const tekst = `Nu hopper ${talOrd[vaek]} tilbage i hatten. Hvor mange er der så tilbage?`;
       Spil.sig(tekst); sp.textContent = `${antal} − ${vaek} = ?`;
-      svarPlads.replaceChildren();
+      Spil.erstat(svarPlads);
       const ting = [...scene.children];
       for (let i = 0; i < vaek; i++) Spil.senere(() => ting[ting.length - 1 - i].classList.add('vaek'), 2500 + i * 700);
-      Spil.senere(() => svarPlads.replaceChildren(svar(antal - vaek, () => {
+      Spil.senere(() => Spil.erstat(svarPlads, svar(antal - vaek, () => {
         Spil.rigtigt(`Ja! Der er ${talOrd[antal - vaek]} tilbage!`);
         Spil.senere(tryllehat, 3000);
       })), 2500 + vaek * 700);

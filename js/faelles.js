@@ -204,8 +204,28 @@ const Spil = {
       });
       boks.append(k);
     }
+    // Klasser i stedet for CSS :has(), som ældre iPads ikke kender.
+    if (muligheder.length >= 4) boks.classList.add('mange4');
+    if (muligheder.length >= 5) boks.classList.add('mange5');
     return boks;
   },
+  // Tryk og træk. Bruger pointer-hændelser, og touch/mus på ældre iPads (før iOS 13), som ikke har dem.
+  tryk(el, { ned, flyt, slip }) {
+    if (window.PointerEvent) {
+      el.addEventListener('pointerdown', e => { if (ned) ned(e, e.clientX, e.clientY); try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+      if (flyt) el.addEventListener('pointermove', e => flyt(e, e.clientX, e.clientY));
+      if (slip) { el.addEventListener('pointerup', slip); el.addEventListener('pointercancel', slip); }
+      return;
+    }
+    el.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; if (ned) ned(e, t.clientX, t.clientY); }, { passive: false });
+    if (flyt) el.addEventListener('touchmove', e => { e.preventDefault(); const t = e.changedTouches[0]; flyt(e, t.clientX, t.clientY); }, { passive: false });
+    if (slip) { el.addEventListener('touchend', slip); el.addEventListener('touchcancel', slip); }
+    el.addEventListener('mousedown', e => { if (ned) ned(e, e.clientX, e.clientY); });
+    if (flyt) el.addEventListener('mousemove', e => flyt(e, e.clientX, e.clientY));
+    if (slip) el.addEventListener('mouseup', slip);
+  },
+  // Tøm et element og indsæt nyt (replaceChildren findes ikke på ældre iPads).
+  erstat(el, ...boern) { el.innerHTML = ''; for (const b of boern) el.append(b); },
   // Gem/hent små ting på enheden (tåler at localStorage mangler).
   gem(noegle, v) { try { localStorage.setItem('agnes-' + noegle, JSON.stringify(v)); } catch (e) {} },
   hent(noegle, std) { try { const v = localStorage.getItem('agnes-' + noegle); return v == null ? std : JSON.parse(v); } catch (e) { return std; } },
@@ -232,3 +252,34 @@ if ('speechSynthesis' in window) {
   // Safari kan være langsom til at hente stemmerne: prøv igen et par gange.
   [250, 1000, 2500, 5000].forEach(ms => setTimeout(() => { if (!Spil.stemme) Spil.findStemme(); }, ms));
 }
+
+// ---------- Ældre iPads ----------
+(() => {
+  const html = document.documentElement;
+  // Gap i flexbox kom først i Safari 14.1.
+  try {
+    const f = document.createElement('div');
+    f.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden';
+    f.append(document.createElement('div'), document.createElement('div'));
+    document.body.append(f);
+    if (f.scrollHeight !== 1) html.classList.add('ingen-flexgap');
+    f.remove();
+  } catch (e) {}
+  // aspect-ratio kom først i Safari 15: sæt højden = bredden på de kvadratiske ting.
+  const harRatio = window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1');
+  if (harRatio) return;
+  html.classList.add('ingen-ratio');
+  const bredeFliser = () => window.matchMedia && matchMedia('(orientation: landscape) and (min-width: 900px)').matches;
+  const kvadrat = () => {
+    document.querySelectorAll('.flise, .kort, .bund, .maal-farve').forEach(el => {
+      if (el.classList.contains('bred') && !bredeFliser()) { el.style.height = ''; return; }
+      el.style.height = el.offsetWidth + 'px';
+    });
+  };
+  let ventende = false;
+  const planlaeg = () => { if (ventende) return; ventende = true; requestAnimationFrame(() => { ventende = false; kvadrat(); }); };
+  new MutationObserver(planlaeg).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', planlaeg);
+  window.addEventListener('orientationchange', () => setTimeout(kvadrat, 300));
+  planlaeg();
+})();

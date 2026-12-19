@@ -119,14 +119,14 @@
     const bestEl = bestilt.map(b => { const e = Spil.el('span', { class: 'best' }, String(b.skal), b.p[0]); bestilling.append(e); return e; });
     const opdater = () => bestilt.forEach((b, i) => bestEl[i].classList.toggle('ok', (antal[b.p[1]] || 0) === b.skal));
     const bund = Spil.el('div', { class: 'bund ' + o.bund });
-    bund.addEventListener('pointerdown', e => {
+    Spil.tryk(bund, { ned(e, cx, cy) {
       const r = bund.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+      const x = ((cx - r.left) / r.width) * 100, y = ((cy - r.top) / r.height) * 100;
       bund.append(Spil.el('span', { class: 'pynt', 'data-navn': valgt[1], style: `left:${x}%;top:${y}%` }, valgt[0]));
       antal[valgt[1]] = (antal[valgt[1]] || 0) + 1;
       Spil.lyd('pop'); opdater();
       Spil.sig(`${talOrd[antal[valgt[1]]] || antal[valgt[1]]} ${valgt[1]}`, { gem: false });
-    });
+    } });
     const valg = Spil.el('div', { class: 'valg pynt-valg' });
     for (const p of o.pynt) {
       const k = Spil.el('button', { class: 'stor-knap' + (p === valgt ? ' rigtig' : '') }, p[0]);

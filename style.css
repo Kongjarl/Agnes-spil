@@ -20,23 +20,23 @@ body.paa-start #hjem, body.paa-start #gentag { visibility: hidden; }
 main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20px; }
 
 /* Startskærm */
-.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc((100dvh - 200px) * .87)); margin: 0 auto; }
-.gitter .flise.bred { grid-column: 1 / -1; aspect-ratio: auto; height: auto; flex-direction: row; gap: 18px; padding: 10px; font-size: clamp(36px, min(8vw, 7dvh), 64px); }
-.gitter .flise.bred small { font-size: clamp(20px, 3.6vw, 32px); margin: 0; }
+.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc((100vh - 200px) * .87)); max-width: min(760px, calc((100dvh - 200px) * .87)); margin: 0 auto; }
+.gitter .flise.bred { grid-column: 1 / -1; aspect-ratio: auto; height: auto; flex-direction: row; gap: 18px; padding: 10px; font-size: max(36px, min(min(8vw, 7vh), 64px)); font-size: max(36px, min(min(8vw, 7dvh), 64px)); }
+.gitter .flise.bred small { font-size: max(20px, min(3.6vw, 32px)); margin: 0; }
 .flise {
   position: relative; aspect-ratio: 1; border-radius: 32px; background: var(--f, #fff);
   border: 5px solid #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: clamp(40px, min(12vw, 11dvh), 88px); box-shadow: 0 7px 0 rgba(0,0,0,.12);
+  font-size: max(40px, min(min(12vw, 11vh), 88px)); font-size: max(40px, min(min(12vw, 11dvh), 88px)); box-shadow: 0 7px 0 rgba(0,0,0,.12);
   transition: transform .1s;
 }
 .flise:active { transform: scale(.95); }
-.flise small { font-size: clamp(15px, 2.9vw, 24px); font-weight: 700; margin-top: 4px; color: #4a3660; }
+.flise small { font-size: max(15px, min(2.9vw, 24px)); font-weight: 700; margin-top: 4px; color: #4a3660; }
 .gitter .flise { animation: svaev 4s ease-in-out infinite; }
 .gitter .flise:nth-child(3n+2) { animation-delay: -1.3s; }
 .gitter .flise:nth-child(3n) { animation-delay: -2.6s; }
-@keyframes svaev { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-.hilsen { text-align: center; font-size: clamp(22px, 4vw, 32px); font-weight: 700; color: #b0368a; margin: 0 0 14px; }
+@keyframes svaev { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.hilsen { text-align: center; font-size: max(22px, min(4vw, 32px)); font-weight: 700; color: #b0368a; margin: 0 0 14px; }
 .flise.snart { opacity: .55; }
 .flise.snart::after { content: "🔒"; position: absolute; top: 8px; right: 12px; font-size: 24px; }
 
@@ -57,7 +57,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .menu-valg .flise { width: 220px; }
 
 /* Konfetti */
-#konfetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+#konfetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 50; }
 #konfetti span { position: absolute; top: -60px; font-size: 40px; animation: fald linear forwards; }
 @keyframes fald { to { transform: translateY(110vh) rotate(540deg); } }
 
@@ -90,7 +90,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .portraet svg { display: block; width: min(380px, 80vw, 52vh); height: auto; border-radius: 180px 180px 20px 20px; background: radial-gradient(circle at 30% 20%, #ffffff, #e7f4ff 60%, #d5e6ff); }
 .portraet.glimt svg { animation: glimt .45s; }
 @keyframes glimt { 50% { transform: scale(1.02); } }
-.spejl .blink { position: absolute; inset: 26px; border-radius: 180px 180px 20px 20px; background: #fff; opacity: 0; pointer-events: none; }
+.spejl .blink { position: absolute; top: 26px; right: 26px; bottom: 26px; left: 26px; border-radius: 180px 180px 20px 20px; background: #fff; opacity: 0; pointer-events: none; }
 .spejl.flash .blink { animation: flash .6s; }
 @keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
 .album { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
@@ -133,8 +133,8 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .have::before { content: '☁️'; position: absolute; left: 8%; top: 2%; font-size: 60px; opacity: .9; }
 .have::after { content: '☀️'; position: absolute; right: 4%; top: 1%; font-size: 60px; }
 .gemmested { position: absolute; transform: translate(-50%, -50%); background: none; width: 120px; height: 120px; padding: 0; }
-.gemmested .ting1 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 96px; z-index: 2; transition: transform .35s; }
-.gemmested .dyr { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 60px; z-index: 1; }
+.gemmested .ting1 { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: 96px; z-index: 2; transition: transform .35s; }
+.gemmested .dyr { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: 60px; z-index: 1; }
 .gemmested.aaben .ting1 { transform: translateX(55%) rotate(18deg); }
 .gemmested.aaben .dyr { animation: hop .6s; }
 @media (max-width: 600px) { .gemmested { width: 80px; height: 80px; } .gemmested .ting1 { font-size: 64px; } .gemmested .dyr { font-size: 42px; } }
@@ -179,8 +179,8 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 /* Dyr: huskespil */
 .huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: min(640px, calc((100vh - 140px) * 1.33)); margin: 10px auto; }
 .kort { aspect-ratio: 1; border-radius: 22px; position: relative; padding: 0; background: linear-gradient(135deg, #ff9ccf, #b58cff); box-shadow: 0 5px 0 rgba(0,0,0,.12); transition: transform .2s; }
-.kort span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.kort .for { display: none; font-size: clamp(40px, 9vw, 80px); }
+.kort span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; }
+.kort .for { display: none; font-size: max(40px, min(9vw, 80px)); }
 .kort .bag { font-size: 44px; }
 .kort.vendt { background: #fff; animation: vend .3s; }
 .kort.vendt .for { display: flex; }
@@ -190,12 +190,12 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 
 /* Velkomst */
 #velkomst {
-  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   background: linear-gradient(160deg, #ffc2e2 0%, #d9c8ff 55%, #b9e6ff 100%); transition: opacity .5s;
 }
 #velkomst.vaek { opacity: 0; pointer-events: none; }
-#velkomst h1 { margin: 0; font-size: clamp(48px, 10vw, 90px); color: #fff; text-shadow: 0 5px 0 #c0479a, 0 10px 24px rgba(160,40,120,.3); }
-#velkomst .enhjoerning { font-size: clamp(110px, 24vw, 200px); animation: svaev 2.6s ease-in-out infinite; }
+#velkomst h1 { margin: 0; font-size: max(48px, min(10vw, 90px)); color: #fff; text-shadow: 0 5px 0 #c0479a, 0 10px 24px rgba(160,40,120,.3); }
+#velkomst .enhjoerning { font-size: max(110px, min(24vw, 200px)); animation: svaev 2.6s ease-in-out infinite; }
 #startknap {
   width: 150px; height: 150px; border-radius: 50%; font-size: 64px; color: #fff; background: #ff5fa8; padding-left: 12px;
   box-shadow: 0 9px 0 #c0397d, 0 0 0 12px #fff8; animation: puls 1.6s ease-in-out infinite;
@@ -203,7 +203,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 @keyframes puls { 50% { transform: scale(1.08); } }
 
 /* Svævende pynt i baggrunden */
-#bobler { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+#bobler { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: -1; overflow: hidden; }
 #bobler span { position: absolute; left: 0; will-change: transform; font-size: 90px; opacity: .45; animation: drive 26s linear infinite; }
 #bobler span:nth-child(1) { top: 12%; animation-duration: 40s; }
 #bobler span:nth-child(2) { top: 70%; font-size: 120px; animation-duration: 55s; animation-delay: -20s; }
@@ -217,18 +217,11 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 }
 
 /* Ældre iPads (uden aspect-ratio / dvh) */
-@supports not (aspect-ratio: 1) {
-  .flise { height: 30vw; max-height: 230px; }
-  .gitter .flise.bred { height: auto; }
-  .menu-valg .flise { height: 220px; }
-  .kort { height: 20vw; max-height: 150px; }
-  .bund.kage, .bund.pizza { height: min(420px, 85vw); }
-  .bund.muffin { height: min(340px, 75vw); }
 }
 @supports not (height: 1dvh) {
   .gitter { max-width: min(760px, calc((100vh - 200px) * .87)); }
   .gitter .flise.bred { font-size: 48px; }
-  .flise { font-size: clamp(40px, 10vw, 88px); }
+  .flise { font-size: max(40px, min(10vw, 88px)); }
 }
 
 /* Fejlbesked, hvis noget går galt */
@@ -243,9 +236,9 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .bog-ikon { font-size: 84px; line-height: 1; }
 .bog-titel { font-size: 22px; font-weight: 700; color: #4a3660; }
 .bog { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 30px; padding: 16px; box-shadow: 0 8px 0 rgba(0,0,0,.1); }
-.bog-billede { height: min(36vh, 320px); border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: clamp(56px, min(12vw, 12vh), 120px); }
+.bog-billede { height: min(36vh, 320px); border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: max(56px, min(min(12vw, 12vh), 120px)); }
 .bog-billede span { animation: hop .6s backwards; }
-.bog-tekst { font-size: clamp(20px, 3vw, 28px); line-height: 1.45; margin: 16px 8px 6px; color: #3d2b52; font-weight: 500; }
+.bog-tekst { font-size: max(20px, min(3vw, 28px)); line-height: 1.45; margin: 16px 8px 6px; color: #3d2b52; font-weight: 500; }
 .bog-prikker { text-align: right; color: #a898b8; font-size: 16px; margin-right: 8px; }
 .bog-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
 .bog-nav .stor-knap { height: 92px; min-width: 92px; font-size: 44px; }
@@ -256,15 +249,15 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 
 /* iPad på langs: 5 fliser pr. række, så alt kan ses uden at scrolle */
 @media (orientation: landscape) and (min-width: 900px) {
-  .gitter { grid-template-columns: repeat(5, 1fr); max-width: min(1040px, calc((100dvh - 200px) * 2.5 + 64px)); }
-  .gitter .flise.bred { grid-column: auto; aspect-ratio: 1; flex-direction: column; gap: 0; padding: 0; font-size: clamp(40px, min(12vw, 11dvh), 88px); }
-  .gitter .flise.bred small { font-size: clamp(15px, 2.9vw, 24px); margin-top: 4px; }
+  .gitter { grid-template-columns: repeat(5, 1fr); max-width: min(1040px, calc((100vh - 200px) * 2.5 + 64px)); max-width: min(1040px, calc((100dvh - 200px) * 2.5 + 64px)); }
+  .gitter .flise.bred { grid-column: auto; aspect-ratio: 1; flex-direction: column; gap: 0; padding: 0; font-size: max(40px, min(min(12vw, 11vh), 88px)); font-size: max(40px, min(min(12vw, 11dvh), 88px)); }
+  .gitter .flise.bred small { font-size: max(15px, min(2.9vw, 24px)); margin-top: 4px; }
 }
 
 /* Indstillinger for voksne */
 #indstil { width: 44px; height: 44px; font-size: 22px; opacity: .7; }
 body:not(.paa-start) #indstil { display: none; }
-#indstillinger { position: fixed; inset: 0; z-index: 70; background: rgba(60, 30, 80, .45); display: none; align-items: center; justify-content: center; padding: 16px; }
+#indstillinger { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 70; background: rgba(60, 30, 80, .45); display: none; align-items: center; justify-content: center; padding: 16px; }
 #indstillinger.vis { display: flex; }
 .ind-boks { background: #fff; border-radius: 26px; padding: 20px; width: min(520px, 100%); max-height: 90vh; overflow: auto; text-align: center; }
 .ind-boks h2 { margin: 6px 0 10px; font-size: 22px; color: #b0368a; }
@@ -282,80 +275,80 @@ main#scene > :first-child { margin-top: auto; }
 main#scene > :last-child { margin-bottom: auto; }
 main#scene > .tegne { flex: 1; margin: 0; }
 
-.spoergsmaal { font-size: clamp(24px, calc(4.2 * var(--u)), 44px); margin: calc(1 * var(--u)) 0 calc(2 * var(--u)); }
-.valg { gap: clamp(14px, calc(2.6 * var(--u)), 30px); margin-top: calc(2.5 * var(--u)); }
-.stor-knap { min-width: clamp(90px, calc(14 * var(--u)), 150px); height: clamp(90px, calc(14 * var(--u)), 150px); font-size: clamp(48px, calc(8.5 * var(--u)), 92px); border-radius: clamp(22px, calc(3.4 * var(--u)), 34px); }
-.billede { font-size: clamp(110px, calc(24 * var(--u)), 240px); }
+.spoergsmaal { font-size: max(24px, min(calc(4.2 * var(--u)), 44px)); margin: calc(1 * var(--u)) 0 calc(2 * var(--u)); }
+.valg { gap: max(14px, min(calc(2.6 * var(--u)), 30px)); margin-top: calc(2.5 * var(--u)); }
+.stor-knap { min-width: max(90px, min(calc(14 * var(--u)), 150px)); height: max(90px, min(calc(14 * var(--u)), 150px)); font-size: max(48px, min(calc(8.5 * var(--u)), 92px)); border-radius: max(22px, min(calc(3.4 * var(--u)), 34px)); }
+.billede { font-size: max(110px, min(calc(24 * var(--u)), 240px)); }
 .menu-valg { margin-top: 0; gap: calc(4 * var(--u)); }
-.menu-valg .flise { width: clamp(180px, calc(27 * var(--u)), 320px); font-size: clamp(80px, calc(14 * var(--u)), 140px); }
-.menu-valg .flise small { font-size: clamp(18px, calc(3 * var(--u)), 30px); }
+.menu-valg .flise { width: max(180px, min(calc(27 * var(--u)), 320px)); font-size: max(80px, min(calc(14 * var(--u)), 140px)); }
+.menu-valg .flise small { font-size: max(18px, min(calc(3 * var(--u)), 30px)); }
 
 /* Matematik */
-.ting { font-size: clamp(54px, calc(9.5 * var(--u)), 104px); max-width: min(1000px, 94vw); gap: calc(1.5 * var(--u)); }
-.ting .plus { font-size: clamp(54px, calc(9 * var(--u)), 96px); }
+.ting { font-size: max(54px, min(calc(9.5 * var(--u)), 104px)); max-width: min(1000px, 94vw); gap: calc(1.5 * var(--u)); }
+.ting .plus { font-size: max(54px, min(calc(9 * var(--u)), 96px)); }
 .ting .gruppe { max-width: none; width: min(44vw, calc(3 * 1.25em)); }
 
 /* Dansk */
 .ord-felt { gap: calc(1.5 * var(--u)); margin: calc(2 * var(--u)) 0; }
-.ord-felt span { width: clamp(62px, calc(11 * var(--u)), 120px); height: clamp(76px, calc(13.5 * var(--u)), 146px); font-size: clamp(46px, calc(9 * var(--u)), 96px); border-radius: calc(2.2 * var(--u)); }
-.bogstaver .stor-knap { min-width: clamp(82px, calc(12 * var(--u)), 132px); height: clamp(82px, calc(12 * var(--u)), 132px); font-size: clamp(44px, calc(7.5 * var(--u)), 80px); }
+.ord-felt span { width: max(62px, min(calc(11 * var(--u)), 120px)); height: max(76px, min(calc(13.5 * var(--u)), 146px)); font-size: max(46px, min(calc(9 * var(--u)), 96px)); border-radius: calc(2.2 * var(--u)); }
+.bogstaver .stor-knap { min-width: max(82px, min(calc(12 * var(--u)), 132px)); height: max(82px, min(calc(12 * var(--u)), 132px)); font-size: max(44px, min(calc(7.5 * var(--u)), 80px)); }
 
 /* Gætteri */
-.hint-prikker { font-size: clamp(30px, calc(5 * var(--u)), 54px); margin-bottom: calc(1 * var(--u)); }
-.hint-knap { display: flex; align-items: center; gap: 10px; font-size: clamp(36px, calc(5.5 * var(--u)), 60px) !important; padding: 0 28px !important; height: clamp(76px, calc(11 * var(--u)), 116px) !important; background: #fff6c9 !important; }
-.hint-knap small { font-size: clamp(18px, calc(2.8 * var(--u)), 28px); }
-.gaet-svar .stor-knap { min-width: clamp(120px, calc(19 * var(--u)), 200px); height: clamp(120px, calc(19 * var(--u)), 200px); font-size: clamp(70px, calc(12 * var(--u)), 130px); }
+.hint-prikker { font-size: max(30px, min(calc(5 * var(--u)), 54px)); margin-bottom: calc(1 * var(--u)); }
+.hint-knap { display: flex; align-items: center; gap: 10px; font-size: max(36px, min(calc(5.5 * var(--u)), 60px)) !important; padding: 0 28px !important; height: max(76px, min(calc(11 * var(--u)), 116px)) !important; background: #fff6c9 !important; }
+.hint-knap small { font-size: max(18px, min(calc(2.8 * var(--u)), 28px)); }
+.gaet-svar .stor-knap { min-width: max(120px, min(calc(19 * var(--u)), 200px)); height: max(120px, min(calc(19 * var(--u)), 200px)); font-size: max(70px, min(calc(12 * var(--u)), 130px)); }
 
 /* Magi */
 .samling { gap: calc(1.4 * var(--u)); }
-.samling span { width: clamp(40px, calc(6.5 * var(--u)), 68px); height: clamp(40px, calc(6.5 * var(--u)), 68px); font-size: clamp(18px, calc(3 * var(--u)), 30px); }
-.gryde { width: clamp(220px, calc(38 * var(--u)), 400px); height: calc(clamp(220px, calc(38 * var(--u)), 400px) * .875); }
-.gryde .ild { font-size: clamp(36px, calc(6 * var(--u)), 64px); }
-.flaske { width: clamp(100px, calc(15 * var(--u)), 160px); height: clamp(120px, calc(18 * var(--u)), 190px); font-size: clamp(60px, calc(10 * var(--u)), 104px); }
-.stor-skaal { font-size: clamp(170px, calc(32 * var(--u)), 320px); }
+.samling span { width: max(40px, min(calc(6.5 * var(--u)), 68px)); height: max(40px, min(calc(6.5 * var(--u)), 68px)); font-size: max(18px, min(calc(3 * var(--u)), 30px)); }
+.gryde { width: max(220px, min(calc(38 * var(--u)), 400px)); height: calc(max(220px, min(calc(38 * var(--u)), 400px)) * .875); }
+.gryde .ild { font-size: max(36px, min(calc(6 * var(--u)), 64px)); }
+.flaske { width: max(100px, min(calc(15 * var(--u)), 160px)); height: max(120px, min(calc(18 * var(--u)), 190px)); font-size: max(60px, min(calc(10 * var(--u)), 104px)); }
+.stor-skaal { font-size: max(170px, min(calc(32 * var(--u)), 320px)); }
 .stor-skaal .ske { font-size: 0.5em; }
 
 /* Dyr */
-.dyr-svar .stor-knap { min-width: clamp(130px, calc(20 * var(--u)), 210px); height: clamp(130px, calc(20 * var(--u)), 210px); font-size: clamp(80px, calc(13 * var(--u)), 140px); }
+.dyr-svar .stor-knap { min-width: max(130px, min(calc(20 * var(--u)), 210px)); height: max(130px, min(calc(20 * var(--u)), 210px)); font-size: max(80px, min(calc(13 * var(--u)), 140px)); }
 .huske { width: min(100%, calc((100vh - 170px) * 1.33)); max-width: 820px; }
-.kort .for { font-size: clamp(44px, calc(10 * var(--u)), 96px); }
-.kort .bag { font-size: clamp(36px, calc(6 * var(--u)), 60px); }
+.kort .for { font-size: max(44px, min(calc(10 * var(--u)), 96px)); }
+.kort .bag { font-size: max(36px, min(calc(6 * var(--u)), 60px)); }
 
 /* Gemmeleg */
-.find-liste { font-size: clamp(48px, calc(8 * var(--u)), 84px); }
-.have { max-width: 1200px; width: 100%; height: clamp(360px, calc(100vh - 230px), 900px); }
-.gemmested { width: clamp(100px, calc(16 * var(--u)), 170px); height: clamp(100px, calc(16 * var(--u)), 170px); }
-.gemmested .ting1 { font-size: clamp(76px, calc(12.5 * var(--u)), 136px); }
-.gemmested .dyr { font-size: clamp(48px, calc(8 * var(--u)), 86px); }
+.find-liste { font-size: max(48px, min(calc(8 * var(--u)), 84px)); }
+.have { max-width: 1200px; width: 100%; height: max(360px, min(calc(100vh - 230px), 900px)); }
+.gemmested { width: max(100px, min(calc(16 * var(--u)), 170px)); height: max(100px, min(calc(16 * var(--u)), 170px)); }
+.gemmested .ting1 { font-size: max(76px, min(calc(12.5 * var(--u)), 136px)); }
+.gemmested .dyr { font-size: max(48px, min(calc(8 * var(--u)), 86px)); }
 @media (max-width: 600px) { .gemmested { width: 80px; height: 80px; } .gemmested .ting1 { font-size: 64px; } .gemmested .dyr { font-size: 42px; } }
 
 /* Bage */
 .bage-top { gap: calc(5 * var(--u)); }
-.opskrift .raekke { font-size: clamp(44px, calc(7.5 * var(--u)), 80px); }
-.skaal { font-size: clamp(150px, calc(26 * var(--u)), 260px); }
+.opskrift .raekke { font-size: max(44px, min(calc(7.5 * var(--u)), 80px)); }
+.skaal { font-size: max(150px, min(calc(26 * var(--u)), 260px)); }
 .skaal .indhold { font-size: 0.18em; }
 .hylde { max-width: 1000px; gap: calc(2 * var(--u)); margin-top: calc(3 * var(--u)); }
-.ovn { width: clamp(300px, calc(52 * var(--u)), 560px); }
-.ovn-vindue { height: clamp(180px, calc(28 * var(--u)), 300px); font-size: clamp(100px, calc(16 * var(--u)), 170px); }
-.ovn-tal { font-size: clamp(80px, calc(12 * var(--u)), 130px); }
+.ovn { width: max(300px, min(calc(52 * var(--u)), 560px)); }
+.ovn-vindue { height: max(180px, min(calc(28 * var(--u)), 300px)); font-size: max(100px, min(calc(16 * var(--u)), 170px)); }
+.ovn-tal { font-size: max(80px, min(calc(12 * var(--u)), 130px)); }
 .bund.kage, .bund.pizza { width: min(85vw, calc(58 * var(--u)), 600px); }
 .bund.muffin { width: min(75vw, calc(48 * var(--u)), 480px); }
-.bund .pynt { font-size: clamp(40px, calc(6.5 * var(--u)), 70px); }
-.bage-roer-tekst { font-size: clamp(60px, calc(10 * var(--u)), 110px); }
+.bund .pynt { font-size: max(40px, min(calc(6.5 * var(--u)), 70px)); }
+.bage-roer-tekst { font-size: max(60px, min(calc(10 * var(--u)), 110px)); }
 
 /* Historier */
 .boghylde { max-width: 980px; gap: calc(3 * var(--u)); }
-.bog-ikon { font-size: clamp(70px, calc(12 * var(--u)), 130px); }
-.bog-titel { font-size: clamp(18px, calc(2.8 * var(--u)), 28px); }
+.bog-ikon { font-size: max(70px, min(calc(12 * var(--u)), 130px)); }
+.bog-titel { font-size: max(18px, min(calc(2.8 * var(--u)), 28px)); }
 .bog { max-width: 980px; width: 100%; }
-.bog-billede { height: clamp(200px, 38vh, 440px); font-size: clamp(70px, calc(14 * var(--u)), 150px); }
-.bog-tekst { font-size: clamp(20px, calc(3.3 * var(--u)), 34px); }
-.bog-nav .stor-knap { height: clamp(84px, calc(12 * var(--u)), 120px); min-width: clamp(84px, calc(12 * var(--u)), 120px); font-size: clamp(40px, calc(6 * var(--u)), 64px); }
-.bog-nav .valg-knap { height: clamp(100px, calc(14 * var(--u)), 140px); font-size: clamp(44px, calc(7 * var(--u)), 72px); }
-.bog-nav .valg-knap small { font-size: clamp(18px, calc(2.8 * var(--u)), 28px); }
+.bog-billede { height: max(200px, min(38vh, 440px)); font-size: max(70px, min(calc(14 * var(--u)), 150px)); }
+.bog-tekst { font-size: max(20px, min(calc(3.3 * var(--u)), 34px)); }
+.bog-nav .stor-knap { height: max(84px, min(calc(12 * var(--u)), 120px)); min-width: max(84px, min(calc(12 * var(--u)), 120px)); font-size: max(40px, min(calc(6 * var(--u)), 64px)); }
+.bog-nav .valg-knap { height: max(100px, min(calc(14 * var(--u)), 140px)); font-size: max(44px, min(calc(7 * var(--u)), 72px)); }
+.bog-nav .valg-knap small { font-size: max(18px, min(calc(2.8 * var(--u)), 28px)); }
 
 /* Make-up: større spejl og værktøj, især på langs */
-.makeup { --fb: clamp(56px, calc(8.2 * var(--u)), 84px); gap: calc(3 * var(--u)); align-items: center; }
+.makeup { --fb: max(56px, min(calc(8.2 * var(--u)), 84px)); gap: calc(3 * var(--u)); align-items: center; }
 .portraet svg { width: min(460px, 82vw, 60vh); }
 .vaerktoej { max-width: calc(6 * var(--fb) + 5 * 8px); }
 .faner button { width: var(--fb); height: var(--fb); font-size: calc(var(--fb) * .52); }
@@ -364,8 +357,8 @@ main#scene > .tegne { flex: 1; margin: 0; }
 @media (orientation: portrait) { .portraet svg { width: min(440px, 82vw, 40vh); } }
 
 /* Tegne: større knapper på iPad */
-.tegne .farve { width: clamp(46px, calc(6.8 * var(--u)), 66px); height: clamp(46px, calc(6.8 * var(--u)), 66px); }
-.tegne .redskab { width: clamp(50px, calc(7.4 * var(--u)), 72px); height: clamp(50px, calc(7.4 * var(--u)), 72px); font-size: clamp(26px, calc(3.9 * var(--u)), 38px); }
+.tegne .farve { width: max(46px, min(calc(6.8 * var(--u)), 66px)); height: max(46px, min(calc(6.8 * var(--u)), 66px)); }
+.tegne .redskab { width: max(50px, min(calc(7.4 * var(--u)), 72px)); height: max(50px, min(calc(7.4 * var(--u)), 72px)); font-size: max(26px, min(calc(3.9 * var(--u)), 38px)); }
 
 /* Telefon: lidt mindre */
 @media (max-width: 600px) {
@@ -374,23 +367,23 @@ main#scene > .tegne { flex: 1; margin: 0; }
   .ting { font-size: 46px; }
 }
 /* Finjustering efter gennemgang */
-.menu-valg .flise { width: min(clamp(180px, calc(27 * var(--u)), 320px), 28vw); }
+.menu-valg .flise { width: min(max(180px, min(calc(27 * var(--u)), 320px)), 28vw); }
 @media (max-width: 600px) { .menu-valg .flise { width: 40vw; } }
-.hylde .stor-knap { min-width: min(clamp(80px, calc(13 * var(--u)), 140px), 15vw); height: min(clamp(80px, calc(13 * var(--u)), 140px), 15vw); font-size: min(clamp(44px, calc(8 * var(--u)), 84px), 9vw); padding: 0; }
+.hylde .stor-knap { min-width: min(max(80px, min(calc(13 * var(--u)), 140px)), 15vw); height: min(max(80px, min(calc(13 * var(--u)), 140px)), 15vw); font-size: min(max(44px, min(calc(8 * var(--u)), 84px)), 9vw); padding: 0; }
 @media (orientation: portrait) {
-  .makeup { --fb: clamp(52px, calc(7 * var(--u)), 72px); }
+  .makeup { --fb: max(52px, min(calc(7 * var(--u)), 72px)); }
   .portraet svg { width: min(420px, 82vw, 36vh); }
 }
 @media (orientation: landscape) {
-  .makeup { --fb: clamp(56px, calc(11 * var(--u)), 92px); }
+  .makeup { --fb: max(56px, min(calc(11 * var(--u)), 92px)); }
 }
-.ting { font-size: min(clamp(54px, calc(9.5 * var(--u)), 104px), 8vw); }
+.ting { font-size: min(max(54px, min(calc(9.5 * var(--u)), 104px)), 8vw); }
 .ting .gruppe { width: min(40vw, calc(3 * 1.25em)); }
 @media (max-width: 600px) { .ting { font-size: 40px; } }
 #titel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 @media (max-width: 600px) { #titel { font-size: 18px; } .rund { width: 48px; height: 48px; font-size: 24px; } }
 @media (orientation: landscape) {
-  .makeup { --fb: min(clamp(56px, calc(11 * var(--u)), 92px), 6.6vw); flex-wrap: nowrap; }
+  .makeup { --fb: min(max(56px, min(calc(11 * var(--u)), 92px)), 6.6vw); flex-wrap: nowrap; }
   .portraet svg { width: min(460px, 40vw, 60vh); }
 }
 @media (orientation: landscape) and (max-width: 700px) { .makeup { flex-wrap: wrap; } }
@@ -405,12 +398,12 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .ting .t.streg { opacity: .25; filter: grayscale(1); transform: scale(.85); transition: all .5s; position: relative; }
 .talkort { font-size: 1.3em; font-weight: 700; color: #b0368a; background: #fff; border-radius: 22px; padding: 0 .35em; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
 .tallinje { display: flex; justify-content: center; gap: calc(1.6 * var(--u)); flex-wrap: wrap; }
-.tallinje span { min-width: clamp(70px, calc(12 * var(--u)), 130px); height: clamp(80px, calc(13 * var(--u)), 140px); border-radius: 22px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, calc(7.5 * var(--u)), 80px); font-weight: 700; color: #4a3660; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.tallinje span { min-width: max(70px, min(calc(12 * var(--u)), 130px)); height: max(80px, min(calc(13 * var(--u)), 140px)); border-radius: 22px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: max(40px, min(calc(7.5 * var(--u)), 80px)); font-weight: 700; color: #4a3660; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
 .tallinje span.hul { background: #fff3c4; color: #c08a00; outline: 4px dashed #e0b040; }
 .tallinje span.fundet { background: #b8f0c0; color: #2a7a3a; outline: none; animation: hop .5s; }
 .flest-raekke { display: flex; justify-content: center; gap: calc(3 * var(--u)); flex-wrap: wrap; }
 .flest-gruppe { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 18px; min-width: min(40vw, 420px); min-height: 200px; align-content: center; justify-content: center;
-  background: #fff; border-radius: 28px; box-shadow: 0 7px 0 #c9a8dc; font-size: clamp(40px, calc(6.5 * var(--u)), 70px); }
+  background: #fff; border-radius: 28px; box-shadow: 0 7px 0 #c9a8dc; font-size: max(40px, min(calc(6.5 * var(--u)), 70px)); }
 .flest-gruppe.rigtig { background: #b8f0c0; }
 @media (max-width: 600px) { .flest-gruppe { min-width: 42vw; font-size: 30px; padding: 8px; } }
 /* Dansk v2 */
@@ -425,14 +418,14 @@ main#scene > .tegne { flex: 1; margin: 0; }
   .huske.par8 { grid-template-columns: repeat(8, 1fr); width: min(100%, calc((100vh - 170px) * 4)); }
   .huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((100vh - 170px) * 1.2)); }
 }
-.huske.par8 .kort .for, .huske.par10 .kort .for { font-size: clamp(32px, calc(7 * var(--u)), 72px); }
+.huske.par8 .kort .for, .huske.par10 .kort .for { font-size: max(32px, min(calc(7 * var(--u)), 72px)); }
 .huske.par8 .kort, .huske.par10 .kort { height: auto; border-radius: 16px; }
-.gaet-svar:has(> :nth-child(4)) .stor-knap, .dyr-svar:has(> :nth-child(4)) .stor-knap {
-  min-width: clamp(84px, calc(11.5 * var(--u)), 150px); height: clamp(84px, calc(11.5 * var(--u)), 150px); font-size: clamp(54px, calc(8.5 * var(--u)), 96px);
+.valg.mange4 .stor-knap {
+  min-width: max(84px, min(calc(11.5 * var(--u)), 150px)); height: max(84px, min(calc(11.5 * var(--u)), 150px)); font-size: max(54px, min(calc(8.5 * var(--u)), 96px));
 }
-.stor-skaal.tryllehat { font-size: clamp(110px, calc(20 * var(--u)), 200px); margin: 6px auto; }
-.maal-farve { width: clamp(90px, calc(14 * var(--u)), 150px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 8px; background: var(--f); border: 6px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; font-size: clamp(36px, calc(6 * var(--u)), 60px); }
-.bestilling { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 22px; padding: 8px 18px; margin: 0 auto 8px; box-shadow: 0 4px 0 rgba(0,0,0,.08); font-size: clamp(30px, calc(5 * var(--u)), 52px); font-weight: 700; }
+.stor-skaal.tryllehat { font-size: max(110px, min(calc(20 * var(--u)), 200px)); margin: 6px auto; }
+.maal-farve { width: max(90px, min(calc(14 * var(--u)), 150px)); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 8px; background: var(--f); border: 6px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; font-size: max(36px, min(calc(6 * var(--u)), 60px)); }
+.bestilling { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 22px; padding: 8px 18px; margin: 0 auto 8px; box-shadow: 0 4px 0 rgba(0,0,0,.08); font-size: max(30px, min(calc(5 * var(--u)), 52px)); font-weight: 700; }
 .bestilling .best { display: flex; align-items: center; gap: 6px; }
 .bestilling .best.ok { background: #b8f0c0; border-radius: 14px; padding: 0 8px; }
 .opskrift .raekke .tal { font-weight: 700; color: #7a3fd1; margin-right: 6px; }
@@ -447,25 +440,48 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .kopi-boks { display: none; position: absolute; top: 0; left: 0; z-index: 5; flex-direction: column; align-items: center; background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 6px 18px rgba(176,54,138,.35); border: 4px solid #ff6fa8; }
 .kopi-boks.vis { display: flex; }
 .kopi-boks.klaret { border-color: #4fcf6f; background: #e8ffe8; }
-.kopi-boks .kopi-maal { width: clamp(80px, calc(13 * var(--u)), 130px); height: calc(clamp(80px, calc(13 * var(--u)), 130px) * 1.15); padding: 2px; background: #fff; border-radius: 12px; }
+.kopi-boks .kopi-maal { width: max(80px, min(calc(13 * var(--u)), 130px)); height: calc(max(80px, min(calc(13 * var(--u)), 130px)) * 1.15); padding: 2px; background: #fff; border-radius: 12px; }
 .kopi-boks .kopi-maal svg { width: 100%; height: 100%; display: block; }
-.kopi-maerke { font-size: clamp(22px, calc(3.5 * var(--u)), 34px); line-height: 1; }
+.kopi-maerke { font-size: max(22px, min(calc(3.5 * var(--u)), 34px)); line-height: 1; }
 .bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px); }
 .bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px); }
 .pynt-valg { flex-wrap: nowrap; }
-.pynt-valg .stor-knap { min-width: 0; width: clamp(64px, calc(12 * var(--u)), 120px); height: clamp(64px, calc(12 * var(--u)), 120px); font-size: clamp(36px, calc(7 * var(--u)), 70px); padding: 0; }
-.gaet-svar:has(> :nth-child(5)), .dyr-svar:has(> :nth-child(5)) { flex-wrap: nowrap; max-width: none; }
-@media (orientation: landscape) { .billede { font-size: clamp(100px, calc(19 * var(--u)), 220px); } }
+.pynt-valg .stor-knap { min-width: 0; width: max(64px, min(calc(12 * var(--u)), 120px)); height: max(64px, min(calc(12 * var(--u)), 120px)); font-size: max(36px, min(calc(7 * var(--u)), 70px)); padding: 0; }
+.gaet-svar.mange5, .dyr-svar.mange5 { flex-wrap: nowrap; max-width: none; }
+@media (orientation: landscape) { .billede { font-size: max(100px, min(calc(19 * var(--u)), 220px)); } }
 @media (orientation: landscape) {
   .bund.kage, .bund.pizza { width: min(85vw, calc(58 * var(--u)), 600px, calc(100vh - 300px)); }
   .bund.muffin { width: min(75vw, calc(48 * var(--u)), 480px, calc(100vh - 320px)); }
   .bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px, calc(100vh - 380px)); }
   .bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px, calc(100vh - 400px)); }
 }
-.tryllehat ~ .ting { font-size: clamp(40px, calc(7 * var(--u)), 80px); max-width: min(900px, 94vw); }
-@media (orientation: landscape) { .stor-skaal.tryllehat { font-size: clamp(90px, calc(13 * var(--u)), 150px); margin: 0 auto; } }
+.tryllehat ~ .ting { font-size: max(40px, min(calc(7 * var(--u)), 80px)); max-width: min(900px, 94vw); }
+@media (orientation: landscape) { .stor-skaal.tryllehat { font-size: max(90px, min(calc(13 * var(--u)), 150px)); margin: 0 auto; } }
 /* Mange ting (over 10): på langs lægges de i rækker af ti (to femmere side om side) og bliver lidt mindre. */
 @media (orientation: landscape) {
-  .ting .gruppe.femmer:has(> :nth-child(11)) { grid-template-columns: repeat(5, auto) 0.3em repeat(5, auto); font-size: .8em; }
-  .ting .gruppe.femmer:has(> :nth-child(11)) > :nth-child(10n + 6) { grid-column-start: 7; }
+  .ting .gruppe.femmer.over10 { grid-template-columns: repeat(5, auto) 0.3em repeat(5, auto); font-size: .8em; }
+  .ting .gruppe.femmer.over10 > :nth-child(10n + 6) { grid-column-start: 7; }
+}
+
+/* Ældre Safari (før iOS 14.5) kender ikke gap i flexbox: brug margin (klassen sættes fra faelles.js). */
+.ingen-flexgap .valg > *, .ingen-flexgap .menu-valg > *, .ingen-flexgap .faner > *, .ingen-flexgap .makeup-knapper > *,
+.ingen-flexgap .paletter > *, .ingen-flexgap .album > *, .ingen-flexgap .hylde > *, .ingen-flexgap .ting > *,
+.ingen-flexgap .find-liste > *, .ingen-flexgap .bestilling > *, .ingen-flexgap .flest-raekke > *, .ingen-flexgap .bjaelke > *,
+.ingen-flexgap .bogstaver > *, .ingen-flexgap .ord-felt > *, .ingen-flexgap .tallinje > *, .ingen-flexgap .samling > *,
+.ingen-flexgap .ind-liste > *, .ingen-flexgap .ind-tempo > *, .ingen-flexgap .bog-nav > *, .ingen-flexgap .boghylde > *,
+.ingen-flexgap .raekke > *, .ingen-flexgap .bage-top > *, .ingen-flexgap .hint-prikker > *, .ingen-flexgap header > * { margin: 5px; }
+.ingen-flexgap .makeup > *, .ingen-flexgap .vaerktoej > *, .ingen-flexgap .spejl-side > * { margin: 6px; }
+#indstil { position: relative; }
+#indstil.prik::after { content: ''; position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ff4d6d; border: 2px solid #fff; }
+.ind-nu { font-size: 15px; color: #6b5a7a; margin: 4px 0 10px; }
+.ind-advarsel { background: #fff3cd; border-radius: 14px; padding: 10px 12px; font-size: 15px; text-align: left; }
+/* Forsiden må aldrig blive bredere end skærmen (iPad mini på langs er kun 1024 bred). */
+.gitter { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box; }
+.gitter > .flise { min-width: 0; }
+.gitter .flise small { overflow-wrap: anywhere; }
+@media (orientation: landscape) and (min-width: 900px) { .gitter { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Stave på langs: alle bogstaver på én række, så intet ryger under skærmen. */
+@media (orientation: landscape) {
+  .valg.bogstaver { flex-wrap: nowrap; }
+  .valg.bogstaver .stor-knap { min-width: 0; width: max(56px, min(calc(9.5 * var(--u)), 110px)); height: max(56px, min(calc(9.5 * var(--u)), 110px)); font-size: max(32px, min(calc(6 * var(--u)), 66px)); }
 }
