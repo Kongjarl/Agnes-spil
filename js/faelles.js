@@ -33,8 +33,8 @@ const Spil = {
     this.stemme = stemmer.find(v => this.stemmeNoegle(v) === valgt) || stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
     this.tempo = this.hent('tempo', 0.95);
   },
-  // Spillets egen stemme (lydfiler) bruges, medmindre en voksen har valgt enhedens stemme.
-  egenStemme() { return this.hent('stemmeType', 'spil') !== 'enhed'; },
+  // Enhedens stemme bruges som standard (Mads' valg 19/12). Spillets indtalte stemme (lydfiler) kan vælges under ⚙️.
+  egenStemme() { return this.hent('stemmeType', 'enhed') === 'spil'; },
   // Læs tekst højt. Ros må ikke blive afbrudt af næste spørgsmål, så det stilles i kø.
   // Safari på iPad sluger nogle gange en sætning lige efter cancel(), derfor en lille pause.
   sig(tekst, { gem = true, ros = false } = {}) {
