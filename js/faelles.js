@@ -25,10 +25,13 @@ const Spil = {
       .filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('da'))
       .sort((a, b) => point(b) - point(a));
   },
+  stemmeNoegle(v) { return v ? v.name + '|' + v.voiceURI : ''; },
   findStemme() {
     const stemmer = this.danskeStemmer();
+    // Den valgte stemme gemmes som "navn|voiceURI": på iPad kan flere stemmer have samme voiceURI.
     const valgt = this.hent('stemme', null);
-    this.stemme = stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
+    const noegle = v => v.name + '|' + v.voiceURI;
+    this.stemme = stemmer.find(v => noegle(v) === valgt) || stemmer.find(v => v.voiceURI === valgt && valgt) || stemmer[0] || null;
     this.tempo = this.hent('tempo', 0.95);
   },
   // Læs tekst højt. Ros må ikke blive afbrudt af næste spørgsmål, så det stilles i kø.

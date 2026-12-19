@@ -478,10 +478,34 @@ main#scene > .tegne { flex: 1; margin: 0; }
 /* Forsiden må aldrig blive bredere end skærmen (iPad mini på langs er kun 1024 bred). */
 .gitter { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box; }
 .gitter > .flise { min-width: 0; }
-.gitter .flise small { overflow-wrap: anywhere; }
+.gitter .flise small, .menu-valg .flise small { display: block; width: 100%; box-sizing: border-box; padding: 0 6px; text-align: center; overflow-wrap: normal; word-break: normal; -webkit-hyphens: none; hyphens: none; line-height: 1.15; }
+.gitter .flise.bred small { width: auto; }
+@media (orientation: landscape) and (min-width: 900px) { .gitter .flise.bred small { width: 100%; } }
 @media (orientation: landscape) and (min-width: 900px) { .gitter { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 /* Stave på langs: alle bogstaver på én række, så intet ryger under skærmen. */
 @media (orientation: landscape) {
   .valg.bogstaver { flex-wrap: nowrap; }
   .valg.bogstaver .stor-knap { min-width: 0; width: max(56px, min(calc(9.5 * var(--u)), 110px)); height: max(56px, min(calc(9.5 * var(--u)), 110px)); font-size: max(32px, min(calc(6 * var(--u)), 66px)); }
+}
+/* Fliserne holder sig kvadratiske, også hvis teksten er lang. */
+.gitter .flise:not(.bred), .menu-valg .flise { overflow: hidden; min-height: 0; }
+@media (orientation: landscape) and (min-width: 900px) { .gitter .flise.bred { overflow: hidden; min-height: 0; } }
+html, body { overflow-x: hidden; }
+/* Telefoner på langs (lav skærm): fem fliser i bredden, så de bliver store nok. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .gitter { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: min(1040px, calc((100vh - 150px) * 2.45)); max-width: min(1040px, calc((100dvh - 150px) * 2.45)); gap: 10px; }
+  .gitter .flise.bred { grid-column: auto; flex-direction: column; gap: 0; padding: 0; font-size: max(30px, min(11vh, 88px)); overflow: hidden; min-height: 0; aspect-ratio: 1; }
+  .gitter .flise { font-size: max(30px, min(11vh, 88px)); }
+  .gitter .flise small, .gitter .flise.bred small { font-size: max(11px, min(3.6vh, 20px)); margin-top: 2px; width: 100%; }
+  .spoergsmaal { margin: 4px 0 8px; }
+}
+/* Smalle telefoner på højkant */
+@media (max-width: 420px) {
+  .gitter .flise small { font-size: max(11px, min(3.4vw, 24px)); padding: 0 3px; }
+  #titel { font-size: max(16px, min(5vw, 28px)); }
+}
+@media (max-width: 420px) {
+  .makeup { --fb: min(56px, calc((100vw - 70px) / 6)); }
+  .vaerktoej { max-width: 100%; }
+  .faner, .makeup-knapper { justify-content: center; }
 }
