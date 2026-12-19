@@ -29,7 +29,7 @@
 
   // Ting i rækker af fem (som en tæller-ramme). Tryk for at tælle højt.
   function taelbar(antal, emoji, taeller, { streg = 0 } = {}) {
-    const g = Spil.el('div', { class: 'gruppe femmer' });
+    const g = Spil.el('div', { class: 'gruppe femmer' + (antal > 10 ? ' over10' : '') });
     for (let i = 0; i < antal; i++) {
       const t = Spil.el('span', { class: 't' + (i >= antal - streg ? ' streg' : '') }, emoji);
       t.addEventListener('click', () => {
