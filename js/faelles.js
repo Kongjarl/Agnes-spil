@@ -295,7 +295,7 @@ if ('speechSynthesis' in window) {
   const bredeFliser = () => window.matchMedia && matchMedia('(orientation: landscape) and (min-width: 900px)').matches;
   const kvadrat = () => {
     document.querySelectorAll('.flise, .kort, .bund, .maal-farve').forEach(el => {
-      if (el.classList.contains('bred') && !bredeFliser()) { el.style.height = ''; return; }
+      if (el.closest('.gitter')) return; // forsidens fliser har fast størrelse i CSS
       el.style.height = el.offsetWidth + 'px';
     });
   };
@@ -305,4 +305,12 @@ if ('speechSynthesis' in window) {
   window.addEventListener('resize', planlaeg);
   window.addEventListener('orientationchange', () => setTimeout(kvadrat, 300));
   planlaeg();
+})();
+
+// Den synlige skærmhøjde. Safari på iPad regner 100vh uden bjælker, så vi måler selv.
+(() => {
+  const saet = () => document.documentElement.style.setProperty('--vh', (window.innerHeight / 100) + 'px');
+  saet();
+  window.addEventListener('resize', saet);
+  window.addEventListener('orientationchange', () => setTimeout(saet, 300));
 })();
