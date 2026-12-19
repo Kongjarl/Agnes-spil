@@ -20,14 +20,14 @@ body.paa-start #hjem, body.paa-start #gentag { visibility: hidden; }
 main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20px; }
 
 /* Startskærm */
-.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc((100vh - 200px) * .87)); max-width: min(760px, calc((100dvh - 200px) * .87)); margin: 0 auto; }
-.gitter .flise.bred { grid-column: 1 / -1; aspect-ratio: auto; height: auto; flex-direction: row; gap: 18px; padding: 10px; font-size: max(36px, min(min(8vw, 7vh), 64px)); font-size: max(36px, min(min(8vw, 7dvh), 64px)); }
+.gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: min(760px, calc((calc(var(--vh, 1vh) * 100) - 200px) * .87)); max-width: min(760px, calc((calc(var(--vh, 1vh) * 100) - 200px) * .87)); margin: 0 auto; }
+.gitter .flise.bred { grid-column: 1 / -1; aspect-ratio: auto; height: auto; flex-direction: row; gap: 18px; padding: 10px; font-size: max(36px, min(min(8vw, calc(var(--vh, 1vh) * 7)), 64px)); font-size: max(36px, min(min(8vw, calc(var(--vh, 1vh) * 7)), 64px)); }
 .gitter .flise.bred small { font-size: max(20px, min(3.6vw, 32px)); margin: 0; }
 .flise {
   position: relative; aspect-ratio: 1; border-radius: 32px; background: var(--f, #fff);
   border: 5px solid #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: max(40px, min(min(12vw, 11vh), 88px)); font-size: max(40px, min(min(12vw, 11dvh), 88px)); box-shadow: 0 7px 0 rgba(0,0,0,.12);
+  font-size: max(40px, min(min(12vw, calc(var(--vh, 1vh) * 11)), 88px)); font-size: max(40px, min(min(12vw, calc(var(--vh, 1vh) * 11)), 88px)); box-shadow: 0 7px 0 rgba(0,0,0,.12);
   transition: transform .1s;
 }
 .flise:active { transform: scale(.95); }
@@ -59,7 +59,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 /* Konfetti */
 #konfetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 50; }
 #konfetti span { position: absolute; top: -60px; font-size: 40px; animation: fald linear forwards; }
-@keyframes fald { to { transform: translateY(110vh) rotate(540deg); } }
+@keyframes fald { to { transform: translateY(calc(var(--vh, 1vh) * 110)) rotate(540deg); } }
 
 /* Matematik */
 .ting { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 700px; margin: 0 auto; font-size: 62px; }
@@ -87,7 +87,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
   background: radial-gradient(circle, #fffbe0 0 6px, #ffd86b 7px 9px, transparent 12px) 0 0 / 44px 44px, linear-gradient(#ffd0e6, #f6b3d6);
   box-shadow: 0 10px 0 #d98bb6;
 }
-.portraet svg { display: block; width: min(380px, 80vw, 52vh); height: auto; border-radius: 180px 180px 20px 20px; background: radial-gradient(circle at 30% 20%, #ffffff, #e7f4ff 60%, #d5e6ff); }
+.portraet svg { display: block; width: min(380px, 80vw, calc(var(--vh, 1vh) * 52)); height: auto; border-radius: 180px 180px 20px 20px; background: radial-gradient(circle at 30% 20%, #ffffff, #e7f4ff 60%, #d5e6ff); }
 .portraet.glimt svg { animation: glimt .45s; }
 @keyframes glimt { 50% { transform: scale(1.02); } }
 .spejl .blink { position: absolute; top: 26px; right: 26px; bottom: 26px; left: 26px; border-radius: 180px 180px 20px 20px; background: #fff; opacity: 0; pointer-events: none; }
@@ -127,7 +127,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .find-liste span { filter: grayscale(1) brightness(.4); opacity: .5; transition: all .4s; }
 .find-liste span.fundet { filter: none; opacity: 1; animation: hop .5s; }
 .have {
-  position: relative; max-width: 900px; height: min(62vh, 560px); margin: 0 auto; border-radius: 30px; overflow: hidden;
+  position: relative; max-width: 900px; height: min(calc(var(--vh, 1vh) * 62), 560px); margin: 0 auto; border-radius: 30px; overflow: hidden;
   background: linear-gradient(#bfe7ff 0 26%, #8fd77a 26% 100%);
 }
 .have::before { content: '☁️'; position: absolute; left: 8%; top: 2%; font-size: 60px; opacity: .9; }
@@ -177,7 +177,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .ting .t.vaek { transition: all .6s; transform: translateY(80px) scale(0); opacity: 0; }
 
 /* Dyr: huskespil */
-.huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: min(640px, calc((100vh - 140px) * 1.33)); margin: 10px auto; }
+.huske { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: min(640px, calc((calc(var(--vh, 1vh) * 100) - 140px) * 1.33)); margin: 10px auto; }
 .kort { aspect-ratio: 1; border-radius: 22px; position: relative; padding: 0; background: linear-gradient(135deg, #ff9ccf, #b58cff); box-shadow: 0 5px 0 rgba(0,0,0,.12); transition: transform .2s; }
 .kort span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; }
 .kort .for { display: none; font-size: max(40px, min(9vw, 80px)); }
@@ -216,14 +216,6 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Ældre iPads (uden aspect-ratio / dvh) */
-}
-@supports not (height: 1dvh) {
-  .gitter { max-width: min(760px, calc((100vh - 200px) * .87)); }
-  .gitter .flise.bred { font-size: 48px; }
-  .flise { font-size: max(40px, min(10vw, 88px)); }
-}
-
 /* Fejlbesked, hvis noget går galt */
 #fejl { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: 16px; display: none; }
 #fejl.vis { display: block; }
@@ -236,7 +228,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 .bog-ikon { font-size: 84px; line-height: 1; }
 .bog-titel { font-size: 22px; font-weight: 700; color: #4a3660; }
 .bog { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 30px; padding: 16px; box-shadow: 0 8px 0 rgba(0,0,0,.1); }
-.bog-billede { height: min(36vh, 320px); border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: max(56px, min(min(12vw, 12vh), 120px)); }
+.bog-billede { height: min(calc(var(--vh, 1vh) * 36), 320px); border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: max(56px, min(min(12vw, calc(var(--vh, 1vh) * 12)), 120px)); }
 .bog-billede span { animation: hop .6s backwards; }
 .bog-tekst { font-size: max(20px, min(3vw, 28px)); line-height: 1.45; margin: 16px 8px 6px; color: #3d2b52; font-weight: 500; }
 .bog-prikker { text-align: right; color: #a898b8; font-size: 16px; margin-right: 8px; }
@@ -249,8 +241,8 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 
 /* iPad på langs: 5 fliser pr. række, så alt kan ses uden at scrolle */
 @media (orientation: landscape) and (min-width: 900px) {
-  .gitter { grid-template-columns: repeat(5, 1fr); max-width: min(1040px, calc((100vh - 200px) * 2.5 + 64px)); max-width: min(1040px, calc((100dvh - 200px) * 2.5 + 64px)); }
-  .gitter .flise.bred { grid-column: auto; aspect-ratio: 1; flex-direction: column; gap: 0; padding: 0; font-size: max(40px, min(min(12vw, 11vh), 88px)); font-size: max(40px, min(min(12vw, 11dvh), 88px)); }
+  .gitter { grid-template-columns: repeat(5, 1fr); max-width: min(1040px, calc((calc(var(--vh, 1vh) * 100) - 200px) * 2.5 + 64px)); max-width: min(1040px, calc((calc(var(--vh, 1vh) * 100) - 200px) * 2.5 + 64px)); }
+  .gitter .flise.bred { grid-column: auto; aspect-ratio: 1; flex-direction: column; gap: 0; padding: 0; font-size: max(40px, min(min(12vw, calc(var(--vh, 1vh) * 11)), 88px)); font-size: max(40px, min(min(12vw, calc(var(--vh, 1vh) * 11)), 88px)); }
   .gitter .flise.bred small { font-size: max(15px, min(2.9vw, 24px)); margin-top: 4px; }
 }
 
@@ -259,7 +251,7 @@ main#scene { flex: 1; position: relative; overflow: auto; padding: 10px 14px 20p
 body:not(.paa-start) #indstil { display: none; }
 #indstillinger { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 70; background: rgba(60, 30, 80, .45); display: none; align-items: center; justify-content: center; padding: 16px; }
 #indstillinger.vis { display: flex; }
-.ind-boks { background: #fff; border-radius: 26px; padding: 20px; width: min(520px, 100%); max-height: 90vh; overflow: auto; text-align: center; }
+.ind-boks { background: #fff; border-radius: 26px; padding: 20px; width: min(520px, 100%); max-height: calc(var(--vh, 1vh) * 90); overflow: auto; text-align: center; }
 .ind-boks h2 { margin: 6px 0 10px; font-size: 22px; color: #b0368a; }
 .ind-liste, .ind-tempo { display: flex; flex-direction: column; gap: 8px; }
 .ind-tempo { flex-direction: row; justify-content: center; flex-wrap: wrap; }
@@ -268,8 +260,8 @@ body:not(.paa-start) #indstil { display: none; }
 .ind-tip { font-size: 15px; color: #6b5a7a; font-weight: 500; }
 
 /* ================= Layout v2: centrer indholdet og skaler efter skærmen ================= */
-:root { --u: min(1.25vw, 1vh); }
-@media (orientation: landscape) { :root { --u: min(1.1vw, 1.3vh); } }
+:root { --u: min(1.25vw, calc(var(--vh, 1vh) * 1)); }
+@media (orientation: landscape) { :root { --u: min(1.1vw, calc(var(--vh, 1vh) * 1.3)); } }
 main#scene { display: flex; flex-direction: column; }
 main#scene > :first-child { margin-top: auto; }
 main#scene > :last-child { margin-bottom: auto; }
@@ -310,13 +302,13 @@ main#scene > .tegne { flex: 1; margin: 0; }
 
 /* Dyr */
 .dyr-svar .stor-knap { min-width: max(130px, min(calc(20 * var(--u)), 210px)); height: max(130px, min(calc(20 * var(--u)), 210px)); font-size: max(80px, min(calc(13 * var(--u)), 140px)); }
-.huske { width: min(100%, calc((100vh - 170px) * 1.33)); max-width: 820px; }
+.huske { width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * 1.33)); max-width: 820px; }
 .kort .for { font-size: max(44px, min(calc(10 * var(--u)), 96px)); }
 .kort .bag { font-size: max(36px, min(calc(6 * var(--u)), 60px)); }
 
 /* Gemmeleg */
 .find-liste { font-size: max(48px, min(calc(8 * var(--u)), 84px)); }
-.have { max-width: 1200px; width: 100%; height: max(360px, min(calc(100vh - 230px), 900px)); }
+.have { max-width: 1200px; width: 100%; height: max(360px, min(calc(calc(var(--vh, 1vh) * 100) - 230px), 900px)); }
 .gemmested { width: max(100px, min(calc(16 * var(--u)), 170px)); height: max(100px, min(calc(16 * var(--u)), 170px)); }
 .gemmested .ting1 { font-size: max(76px, min(calc(12.5 * var(--u)), 136px)); }
 .gemmested .dyr { font-size: max(48px, min(calc(8 * var(--u)), 86px)); }
@@ -341,7 +333,7 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .bog-ikon { font-size: max(70px, min(calc(12 * var(--u)), 130px)); }
 .bog-titel { font-size: max(18px, min(calc(2.8 * var(--u)), 28px)); }
 .bog { max-width: 980px; width: 100%; }
-.bog-billede { height: max(200px, min(38vh, 440px)); font-size: max(70px, min(calc(14 * var(--u)), 150px)); }
+.bog-billede { height: max(200px, min(calc(var(--vh, 1vh) * 38), 440px)); font-size: max(70px, min(calc(14 * var(--u)), 150px)); }
 .bog-tekst { font-size: max(20px, min(calc(3.3 * var(--u)), 34px)); }
 .bog-nav .stor-knap { height: max(84px, min(calc(12 * var(--u)), 120px)); min-width: max(84px, min(calc(12 * var(--u)), 120px)); font-size: max(40px, min(calc(6 * var(--u)), 64px)); }
 .bog-nav .valg-knap { height: max(100px, min(calc(14 * var(--u)), 140px)); font-size: max(44px, min(calc(7 * var(--u)), 72px)); }
@@ -349,12 +341,12 @@ main#scene > .tegne { flex: 1; margin: 0; }
 
 /* Make-up: større spejl og værktøj, især på langs */
 .makeup { --fb: max(56px, min(calc(8.2 * var(--u)), 84px)); gap: calc(3 * var(--u)); align-items: center; }
-.portraet svg { width: min(460px, 82vw, 60vh); }
+.portraet svg { width: min(460px, 82vw, calc(var(--vh, 1vh) * 60)); }
 .vaerktoej { max-width: calc(6 * var(--fb) + 5 * 8px); }
 .faner button { width: var(--fb); height: var(--fb); font-size: calc(var(--fb) * .52); }
 .paletter button { width: calc(var(--fb) * 1.06); height: calc(var(--fb) * 1.06); font-size: calc(var(--fb) * .52); }
 .makeup-knapper .stor-knap { height: calc(var(--fb) * 1.25); font-size: calc(var(--fb) * .62); }
-@media (orientation: portrait) { .portraet svg { width: min(440px, 82vw, 40vh); } }
+@media (orientation: portrait) { .portraet svg { width: min(440px, 82vw, calc(var(--vh, 1vh) * 40)); } }
 
 /* Tegne: større knapper på iPad */
 .tegne .farve { width: max(46px, min(calc(6.8 * var(--u)), 66px)); height: max(46px, min(calc(6.8 * var(--u)), 66px)); }
@@ -372,7 +364,7 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .hylde .stor-knap { min-width: min(max(80px, min(calc(13 * var(--u)), 140px)), 15vw); height: min(max(80px, min(calc(13 * var(--u)), 140px)), 15vw); font-size: min(max(44px, min(calc(8 * var(--u)), 84px)), 9vw); padding: 0; }
 @media (orientation: portrait) {
   .makeup { --fb: max(52px, min(calc(7 * var(--u)), 72px)); }
-  .portraet svg { width: min(420px, 82vw, 36vh); }
+  .portraet svg { width: min(420px, 82vw, calc(var(--vh, 1vh) * 36)); }
 }
 @media (orientation: landscape) {
   .makeup { --fb: max(56px, min(calc(11 * var(--u)), 92px)); }
@@ -384,7 +376,7 @@ main#scene > .tegne { flex: 1; margin: 0; }
 @media (max-width: 600px) { #titel { font-size: 18px; } .rund { width: 48px; height: 48px; font-size: 24px; } }
 @media (orientation: landscape) {
   .makeup { --fb: min(max(56px, min(calc(11 * var(--u)), 92px)), 6.6vw); flex-wrap: nowrap; }
-  .portraet svg { width: min(460px, 40vw, 60vh); }
+  .portraet svg { width: min(460px, 40vw, calc(var(--vh, 1vh) * 60)); }
 }
 @media (orientation: landscape) and (max-width: 700px) { .makeup { flex-wrap: wrap; } }
 
@@ -411,12 +403,12 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .billede.lyt { background: none; display: block; margin: 0 auto; animation: puls 1.6s ease-in-out infinite; }
 
 /* ---------- Dybere spil ---------- */
-.huske.par4 { grid-template-columns: repeat(4, 1fr); max-width: min(100%, calc((100vh - 170px) * 2)); }
-.huske.par8 { grid-template-columns: repeat(4, 1fr); width: min(100%, calc((100vh - 170px) * .9)); }
-.huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((100vh - 170px) * 1.2)); }
+.huske.par4 { grid-template-columns: repeat(4, 1fr); max-width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * 2)); }
+.huske.par8 { grid-template-columns: repeat(4, 1fr); width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * .9)); }
+.huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * 1.2)); }
 @media (orientation: landscape) {
-  .huske.par8 { grid-template-columns: repeat(8, 1fr); width: min(100%, calc((100vh - 170px) * 4)); }
-  .huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((100vh - 170px) * 1.2)); }
+  .huske.par8 { grid-template-columns: repeat(8, 1fr); width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * 4)); }
+  .huske.par10 { grid-template-columns: repeat(5, 1fr); width: min(100%, calc((calc(var(--vh, 1vh) * 100) - 170px) * 1.2)); }
 }
 .huske.par8 .kort .for, .huske.par10 .kort .for { font-size: max(32px, min(calc(7 * var(--u)), 72px)); }
 .huske.par8 .kort, .huske.par10 .kort { height: auto; border-radius: 16px; }
@@ -450,10 +442,10 @@ main#scene > .tegne { flex: 1; margin: 0; }
 .gaet-svar.mange5, .dyr-svar.mange5 { flex-wrap: nowrap; max-width: none; }
 @media (orientation: landscape) { .billede { font-size: max(100px, min(calc(19 * var(--u)), 220px)); } }
 @media (orientation: landscape) {
-  .bund.kage, .bund.pizza { width: min(85vw, calc(58 * var(--u)), 600px, calc(100vh - 300px)); }
-  .bund.muffin { width: min(75vw, calc(48 * var(--u)), 480px, calc(100vh - 320px)); }
-  .bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px, calc(100vh - 380px)); }
-  .bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px, calc(100vh - 400px)); }
+  .bund.kage, .bund.pizza { width: min(85vw, calc(58 * var(--u)), 600px, calc(calc(var(--vh, 1vh) * 100) - 300px)); }
+  .bund.muffin { width: min(75vw, calc(48 * var(--u)), 480px, calc(calc(var(--vh, 1vh) * 100) - 320px)); }
+  .bestilling ~ .bund.kage, .bestilling ~ .bund.pizza { width: min(85vw, calc(46 * var(--u)), 520px, calc(calc(var(--vh, 1vh) * 100) - 380px)); }
+  .bestilling ~ .bund.muffin { width: min(75vw, calc(40 * var(--u)), 420px, calc(calc(var(--vh, 1vh) * 100) - 400px)); }
 }
 .tryllehat ~ .ting { font-size: max(40px, min(calc(7 * var(--u)), 80px)); max-width: min(900px, 94vw); }
 @media (orientation: landscape) { .stor-skaal.tryllehat { font-size: max(90px, min(calc(13 * var(--u)), 150px)); margin: 0 auto; } }
@@ -493,10 +485,10 @@ main#scene > .tegne { flex: 1; margin: 0; }
 html, body { overflow-x: hidden; }
 /* Telefoner på langs (lav skærm): fem fliser i bredden, så de bliver store nok. */
 @media (orientation: landscape) and (max-height: 600px) {
-  .gitter { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: min(1040px, calc((100vh - 150px) * 2.45)); max-width: min(1040px, calc((100dvh - 150px) * 2.45)); gap: 10px; }
-  .gitter .flise.bred { grid-column: auto; flex-direction: column; gap: 0; padding: 0; font-size: max(30px, min(11vh, 88px)); overflow: hidden; min-height: 0; aspect-ratio: 1; }
-  .gitter .flise { font-size: max(30px, min(11vh, 88px)); }
-  .gitter .flise small, .gitter .flise.bred small { font-size: max(11px, min(3.6vh, 20px)); margin-top: 2px; width: 100%; }
+  .gitter { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: min(1040px, calc((calc(var(--vh, 1vh) * 100) - 150px) * 2.45)); max-width: min(1040px, calc((calc(var(--vh, 1vh) * 100) - 150px) * 2.45)); gap: 10px; }
+  .gitter .flise.bred { grid-column: auto; flex-direction: column; gap: 0; padding: 0; font-size: max(30px, min(calc(var(--vh, 1vh) * 11), 88px)); overflow: hidden; min-height: 0; aspect-ratio: 1; }
+  .gitter .flise { font-size: max(30px, min(calc(var(--vh, 1vh) * 11), 88px)); }
+  .gitter .flise small, .gitter .flise.bred small { font-size: max(11px, min(calc(var(--vh, 1vh) * 3.6), 20px)); margin-top: 2px; width: 100%; }
   .spoergsmaal { margin: 4px 0 8px; }
 }
 /* Smalle telefoner på højkant */
@@ -509,3 +501,36 @@ html, body { overflow-x: hidden; }
   .vaerktoej { max-width: 100%; }
   .faner, .makeup-knapper { justify-content: center; }
 }
+
+/* ---------- Forsiden v3: faste flisestørrelser ud fra skærmens mål ----------
+   Safari på iPad regner 100vh som højden UDEN bjælker, og ældre Safari har fejl med aspect-ratio i grid.
+   Derfor beregnes en fast flisestørrelse ud fra den synlige højde (--vh sættes fra JS) og bredden. */
+.gitter {
+  --gap: 14px; --b: calc(100vw - 56px); --h: calc(var(--vh, 1vh) * 100 - 190px);
+  --flise: min(calc((var(--b) - 2 * var(--gap)) / 3), calc((var(--h) - 3 * var(--gap)) / 3.45), 230px);
+  display: grid; grid-template-columns: repeat(3, var(--flise)); gap: var(--gap);
+  width: auto; max-width: none; justify-content: center; margin: 0 auto;
+}
+.gitter > .flise, .gitter > .flise.bred {
+  box-sizing: border-box; min-width: 0; min-height: 0; aspect-ratio: auto; overflow: hidden; padding: 0 4px;
+  width: var(--flise); height: var(--flise); font-size: calc(var(--flise) * .4);
+  flex-direction: column; gap: 0;
+}
+.gitter .flise small, .gitter .flise.bred small {
+  font-size: calc(var(--flise) * .12); width: 100%; margin: 2px 0 0; padding: 0 2px; line-height: 1.1;
+}
+.gitter > .flise.bred { grid-column: 1 / -1; width: auto; height: calc(var(--flise) * .45); flex-direction: row; font-size: calc(var(--flise) * .28); }
+.gitter > .flise.bred small { width: auto; margin: 0 0 0 .5em; font-size: calc(var(--flise) * .15); }
+@media (orientation: landscape) {
+  .gitter {
+    --flise: min(calc((var(--b) - 4 * var(--gap)) / 5), calc((var(--h) - var(--gap)) / 2), 230px);
+    grid-template-columns: repeat(5, var(--flise));
+  }
+  .gitter > .flise.bred { grid-column: auto; width: var(--flise); height: var(--flise); flex-direction: column; font-size: calc(var(--flise) * .4); }
+  .gitter > .flise.bred small { width: 100%; margin: 2px 0 0; font-size: calc(var(--flise) * .12); }
+}
+@media (max-height: 600px) { .gitter { --h: calc(var(--vh, 1vh) * 100 - 140px); } }
+
+/* Tandhjulet (stemmevalg) skal være lige så tydeligt som 🏠 og 🔊. */
+#indstil { width: 56px; height: 56px; font-size: 28px; opacity: 1; }
+@media (max-width: 600px) { #indstil { width: 48px; height: 48px; font-size: 24px; } }
