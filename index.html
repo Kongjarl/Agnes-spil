@@ -40,6 +40,7 @@
   window.addEventListener('error', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = (e.message || 'ukendt fejl') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''); f.classList.add('vis'); });
   window.addEventListener('unhandledrejection', e => { const f = document.getElementById('fejl'); f.querySelector('small').textContent = String(e.reason); f.classList.add('vis'); });
 </script>
+<script src="js/lydklip.js"></script>
 <script src="js/faelles.js"></script>
 <script src="js/makeup.js"></script>
 <script src="js/matematik.js"></script>

@@ -8,7 +8,7 @@
   function tjekPrik() {
     const k = document.getElementById('indstil');
     const stemmer = Spil.danskeStemmer();
-    k.classList.toggle('prik', stemmer.length > 0 && !stemmer.some(god));
+    k.classList.toggle('prik', !Spil.egenStemme() && stemmer.length > 0 && !stemmer.some(god));
   }
   setTimeout(tjekPrik, 1500); setTimeout(tjekPrik, 5000);
   if ('speechSynthesis' in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', tjekPrik);
@@ -20,22 +20,30 @@
     const boks = Spil.el('div', { class: 'ind-boks' });
     boks.append(Spil.el('h2', {}, '⚙️ For voksne: stemme'));
     const ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || [])[1];
-    if (Spil.stemme) boks.append(Spil.el('p', { class: 'ind-nu' }, 'Bruger nu: ' + Spil.stemme.name + (ios ? ` (iOS ${ios})` : '')));
-    if (!stemmer.some(god)) {
+    const egen = Spil.egenStemme();
+    // Spillets egen stemme: lydfiler, der lyder ens på alle enheder.
+    const egenKnap = Spil.el('button', { class: 'ind-stemme' + (egen ? ' valgt' : '') }, (egen ? '✅ ' : '🦄 ') + 'Spillets stemme (anbefalet, ens på alle enheder)');
+    egenKnap.addEventListener('click', () => {
+      Spil.gem('stemmeType', 'spil'); tjekPrik();
+      Spil.sig('Hej Agnes! Sådan lyder jeg.', { gem: false });
+      vis();
+    });
+    boks.append(Spil.el('div', { class: 'ind-liste' }, egenKnap));
+    boks.append(Spil.el('h2', {}, 'Eller enhedens egen stemme'));
+    if (!egen && Spil.stemme) boks.append(Spil.el('p', { class: 'ind-nu' }, 'Bruger nu: ' + Spil.stemme.name + (ios ? ` (iOS ${ios})` : '')));
+    if (!egen && stemmer.length && !stemmer.some(god)) {
       boks.append(Spil.el('p', { class: 'ind-advarsel' },
-        '⚠️ Der er kun den simple robot-stemme på denne enhed. Hent den gode stemme gratis: ',
-        Spil.el('b', {}, ios && +ios < 13 ? 'Indstillinger → Generelt → Tilgængelighed → Tale → Stemmer → Dansk → Sara (Forbedret)' : 'Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk → Sara (Forbedret)'),
-        '. Genstart derefter Safari og vælg den her.'));
+        '⚠️ Der er kun den simple robot-stemme på denne enhed. Vælg hellere spillets stemme ovenfor.'));
     }
     if (!stemmer.length) {
-      boks.append(Spil.el('p', {}, 'Der er ingen dansk stemme på denne enhed. På iPad: Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk.'));
+      boks.append(Spil.el('p', {}, 'Der er ingen dansk stemme på denne enhed.'));
     } else {
       const liste = Spil.el('div', { class: 'ind-liste' });
       stemmer.forEach(v => {
-        const valgt = Spil.stemme && v.voiceURI === Spil.stemme.voiceURI;
+        const valgt = !egen && Spil.stemme && Spil.stemmeId(v) === Spil.stemmeId(Spil.stemme);
         const k = Spil.el('button', { class: 'ind-stemme' + (valgt ? ' valgt' : '') }, (valgt ? '✅ ' : '🔈 ') + v.name);
         k.addEventListener('click', () => {
-          Spil.gem('stemme', v.voiceURI); Spil.findStemme();
+          Spil.gem('stemmeType', 'enhed'); Spil.gem('stemme', Spil.stemmeId(v)); Spil.findStemme(); tjekPrik();
           Spil.sig('Hej Agnes! Sådan lyder jeg.', { gem: false });
           vis();
         });
@@ -43,7 +51,7 @@
       });
       boks.append(liste);
     }
-    boks.append(Spil.el('h2', {}, 'Tempo'));
+    boks.append(Spil.el('h2', {}, 'Tempo (enhedens stemme)'));
     const tempoRaekke = Spil.el('div', { class: 'ind-tempo' });
     for (const [navn, v] of [['🐢 Langsom', 0.8], ['🙂 Normal', 0.95], ['🐇 Hurtig', 1.08]]) {
       const k = Spil.el('button', { class: 'ind-stemme' + (Math.abs((Spil.tempo || 0.95) - v) < 0.01 ? ' valgt' : '') }, navn);
@@ -51,7 +59,7 @@
       tempoRaekke.append(k);
     }
     boks.append(tempoRaekke);
-    boks.append(Spil.el('p', { class: 'ind-tip' }, 'Tip: Den mest naturlige stemme på iPad er "Sara (Forbedret)" eller "Premium". Hent den under Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk, og vælg den her bagefter.'));
+    boks.append(Spil.el('p', { class: 'ind-tip' }, 'Spillets stemme er indtalt på forhånd, så den lyder ens på iPad, Android og computer. Tempoet her gælder kun enhedens egen stemme.'));
     const luk = Spil.el('button', { class: 'stor-knap', 'aria-label': 'Luk' }, '✖️');
     luk.addEventListener('click', () => panel.classList.remove('vis'));
     boks.append(luk);

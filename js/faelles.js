@@ -25,16 +25,34 @@ const Spil = {
       .filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('da'))
       .sort((a, b) => point(b) - point(a));
   },
+  // Valgt enheds-stemme gemmes som "navn|voiceURI": på iPad kan flere stemmer have samme voiceURI.
+  stemmeId(v) { return v.name + '|' + v.voiceURI; },
   findStemme() {
     const stemmer = this.danskeStemmer();
     const valgt = this.hent('stemme', null);
-    this.stemme = stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
+    this.stemme = stemmer.find(v => this.stemmeId(v) === valgt) || stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
     this.tempo = this.hent('tempo', 0.95);
   },
+  // Spillets egen stemme (lydfiler) bruges, medmindre en voksen har valgt enhedens stemme.
+  egenStemme() { return this.hent('stemmeType', 'spil') !== 'enhed'; },
   // Læs tekst højt. Ros må ikke blive afbrudt af næste spørgsmål, så det stilles i kø.
   // Safari på iPad sluger nogle gange en sætning lige efter cancel(), derfor en lille pause.
   sig(tekst, { gem = true, ros = false } = {}) {
     if (gem) this.sidsteTale = tekst;
+    if (this.egenStemme() && window.Klip) {
+      const iKoe = !!(this.rosIgang && !ros && Klip.igang());
+      if (iKoe) this.rosIgang = false; else this.rosIgang = ros;
+      // Hvis en lydfil ikke kan hentes, siges teksten med enhedens stemme i stedet.
+      if (Klip.sig(tekst, iKoe, () => this.sigEnhed(tekst, { ros }))) {
+        if (!iKoe && 'speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+        return;
+      }
+    }
+    if (window.Klip) Klip.stop();
+    this.sigEnhed(tekst, { ros });
+  },
+  // Enhedens egen stemme (speechSynthesis).
+  sigEnhed(tekst, { ros = false } = {}) {
     if (!('speechSynthesis' in window)) return;
     const s = speechSynthesis;
     // iPad/Safari giver ofte en tom stemmeliste ved start og siger ikke altid til, når den er klar.
@@ -59,10 +77,8 @@ const Spil = {
   // ---------- Lydeffekter (laves i browseren, ingen lydfiler) ----------
   lyd(type) {
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      this.ac = this.ac || new AC();
-      const ac = this.ac;
+      const ac = window.Klip ? Klip.kontekst() : null;
+      if (!ac) return;
       if (ac.state === 'suspended') ac.resume();
       const toner = {
         pop: [[660, 0, .08]],
@@ -244,6 +260,13 @@ const Spil = {
 };
 
 const talOrd = ['nul', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni', 'ti', 'elleve', 'tolv', 'tretten', 'fjorten', 'femten', 'seksten', 'sytten', 'atten', 'nitten', 'tyve'];
+
+// Spillets stemme: hent oversigten over lydfiler, og lås lyden op ved første tryk (iPad/Android kræver det).
+if (window.Klip) {
+  Klip.hentKort(() => Klip.forvarm(Spil.ros.concat(Spil.proevIgen, ['Hej Agnes! Hvad vil du lege i dag?'])));
+  const laas = () => { Klip.laasOp(); };
+  ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, laas, true));
+}
 
 if ('speechSynthesis' in window) {
   Spil.findStemme();
