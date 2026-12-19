@@ -40,10 +40,10 @@
     } else {
       const liste = Spil.el('div', { class: 'ind-liste' });
       stemmer.forEach(v => {
-        const valgt = !egen && Spil.stemme && Spil.stemmeId(v) === Spil.stemmeId(Spil.stemme);
+        const valgt = !egen && Spil.stemme && Spil.stemmeNoegle(v) === Spil.stemmeNoegle(Spil.stemme);
         const k = Spil.el('button', { class: 'ind-stemme' + (valgt ? ' valgt' : '') }, (valgt ? '✅ ' : '🔈 ') + v.name);
         k.addEventListener('click', () => {
-          Spil.gem('stemmeType', 'enhed'); Spil.gem('stemme', Spil.stemmeId(v)); Spil.findStemme(); tjekPrik();
+          Spil.gem('stemmeType', 'enhed'); Spil.gem('stemme', Spil.stemmeNoegle(v)); Spil.findStemme(); tjekPrik();
           Spil.sig('Hej Agnes! Sådan lyder jeg.', { gem: false });
           vis();
         });

@@ -25,12 +25,12 @@ const Spil = {
       .filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('da'))
       .sort((a, b) => point(b) - point(a));
   },
-  // Valgt enheds-stemme gemmes som "navn|voiceURI": på iPad kan flere stemmer have samme voiceURI.
-  stemmeId(v) { return v.name + '|' + v.voiceURI; },
+  stemmeNoegle(v) { return v ? v.name + '|' + v.voiceURI : ''; },
   findStemme() {
     const stemmer = this.danskeStemmer();
+    // Den valgte stemme gemmes som "navn|voiceURI": på iPad kan flere stemmer have samme voiceURI.
     const valgt = this.hent('stemme', null);
-    this.stemme = stemmer.find(v => this.stemmeId(v) === valgt) || stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
+    this.stemme = stemmer.find(v => this.stemmeNoegle(v) === valgt) || stemmer.find(v => v.voiceURI === valgt) || stemmer[0] || null;
     this.tempo = this.hent('tempo', 0.95);
   },
   // Spillets egen stemme (lydfiler) bruges, medmindre en voksen har valgt enhedens stemme.
