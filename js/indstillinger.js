@@ -8,7 +8,7 @@
   function tjekPrik() {
     const k = document.getElementById('indstil');
     const stemmer = Spil.danskeStemmer();
-    k.classList.toggle('prik', stemmer.length > 0 && !stemmer.some(god));
+    k.classList.remove('prik');
   }
   setTimeout(tjekPrik, 1500); setTimeout(tjekPrik, 5000);
   if ('speechSynthesis' in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', tjekPrik);
@@ -23,19 +23,17 @@
     if (Spil.stemme) boks.append(Spil.el('p', { class: 'ind-nu' }, 'Bruger nu: ' + Spil.stemme.name + (ios ? ` (iOS ${ios})` : '')));
     if (!stemmer.some(god)) {
       boks.append(Spil.el('p', { class: 'ind-advarsel' },
-        '⚠️ Der er kun den simple robot-stemme på denne enhed. Hent den gode stemme gratis: ',
-        Spil.el('b', {}, ios && +ios < 13 ? 'Indstillinger → Generelt → Tilgængelighed → Tale → Stemmer → Dansk → Sara (Forbedret)' : 'Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk → Sara (Forbedret)'),
-        '. Genstart derefter Safari og vælg den her.'));
+        'ℹ️ Safari på iPad giver kun hjemmesider adgang til de simple stemmer. De forbedrede stemmer, man henter i iPad-indstillingerne, kan spillet desværre ikke bruge. Prøv stemmerne herunder og vælg den, der lyder bedst.'));
     }
     if (!stemmer.length) {
       boks.append(Spil.el('p', {}, 'Der er ingen dansk stemme på denne enhed. På iPad: Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk.'));
     } else {
       const liste = Spil.el('div', { class: 'ind-liste' });
       stemmer.forEach(v => {
-        const valgt = Spil.stemme && v.voiceURI === Spil.stemme.voiceURI;
+        const valgt = Spil.stemme && Spil.stemmeNoegle(v) === Spil.stemmeNoegle(Spil.stemme);
         const k = Spil.el('button', { class: 'ind-stemme' + (valgt ? ' valgt' : '') }, (valgt ? '✅ ' : '🔈 ') + v.name);
         k.addEventListener('click', () => {
-          Spil.gem('stemme', v.voiceURI); Spil.findStemme();
+          Spil.gem('stemme', Spil.stemmeNoegle(v)); Spil.findStemme();
           Spil.sig('Hej Agnes! Sådan lyder jeg.', { gem: false });
           vis();
         });
@@ -51,7 +49,7 @@
       tempoRaekke.append(k);
     }
     boks.append(tempoRaekke);
-    boks.append(Spil.el('p', { class: 'ind-tip' }, 'Tip: Den mest naturlige stemme på iPad er "Sara (Forbedret)" eller "Premium". Hent den under Indstillinger → Tilgængelighed → Oplæst indhold → Stemmer → Dansk, og vælg den her bagefter.'));
+    boks.append(Spil.el('p', { class: 'ind-tip' }, 'Tip: Tryk på en stemme for at høre den. Valget gemmes på denne iPad.'));
     const luk = Spil.el('button', { class: 'stor-knap', 'aria-label': 'Luk' }, '✖️');
     luk.addEventListener('click', () => panel.classList.remove('vis'));
     boks.append(luk);
