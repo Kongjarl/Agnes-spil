@@ -59,7 +59,7 @@ const enheder = [
     log(forside.ac === 'running', 'lyden låses op ved første tryk (' + forside.ac + ')');
     await p.waitForTimeout(600);
     const lyd1 = await p.evaluate(() => ({ slut: Klip.slut, enhed: window.__enhedTale.slice() }));
-    log(lyd1.slut > 0 && lyd1.enhed.length === 0, '"Hej Agnes!" siges med spillets stemme, ikke robotstemmen');
+    log(lyd1.enhed.length > 0 && !lyd1.slut, '"Hej Agnes!" siges med enhedens stemme (standard)');
     const akt = await p.evaluate(() => aktiviteter.map(a => a.id));
     for (const id of akt) {
       await p.evaluate(id => { window.__enhedTale = []; visStart(); aabnSpil(aktiviteter.find(a => a.id === id)); }, id);
@@ -82,8 +82,10 @@ const enheder = [
         return { bred: document.documentElement.scrollWidth > vw + 2, ud: ud.length, enhed: window.__enhedTale.slice(), fejlVist: document.getElementById('fejl').classList.contains('vis') };
       });
       log(!r.bred && !r.ud && !r.fejlVist, `${id}: intet stikker ud til siden, ingen fejl`);
-      log(r.enhed.length === 0, `${id}: alt siges med spillets stemme` + (r.enhed.length ? ' – robot: ' + JSON.stringify(r.enhed.slice(0, 3)) : ''));
+      log(r.enhed.length > 0, `${id}: taler med enhedens stemme`);
     }
+    // Spillets indtalte stemme kan stadig vælges under ⚙️.
+    await p.evaluate(() => Spil.gem('stemmeType', 'spil'));
     // Ros må ikke afbrydes af næste spørgsmål, men "prøv igen" afbryder.
     const koe = await p.evaluate(() => new Promise(ok => {
       Spil.rigtigt('Flot klaret!');
@@ -93,7 +95,8 @@ const enheder = [
     // Indstillinger: vælg enhedens stemme og tilbage igen.
     await p.evaluate(() => { document.getElementById('indstil').click(); });
     const ind = await p.evaluate(() => [...document.querySelectorAll('#indstillinger .ind-stemme')].map(k => k.textContent));
-    log(ind.length >= 4 && /Spillets stemme/.test(ind[0]) && /✅/.test(ind[0]), 'indstillinger viser spillets stemme som valgt');
+    log(ind.length >= 4 && /indtalte stemme/.test(ind[ind.length - 4]) && /✅/.test(ind[ind.length - 4]), 'indstillinger: valg af spillets stemme vises');
+    await p.evaluate(() => Spil.gem('stemmeType', 'enhed'));
     await p.evaluate(() => { document.querySelector('#indstillinger .stor-knap').click(); });
     log(sidefejl.length === 0, 'ingen fejl i konsollen' + (sidefejl.length ? ': ' + sidefejl.slice(0, 3).join(' | ') : ''));
     await p.screenshot({ path: `/tmp/piper/skærm-${e.w}x${e.h}.png` });
